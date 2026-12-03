@@ -1,186 +1,189 @@
-import { forwardRef } from 'react'
-import Logo from './logo'
+'use client'
+
 import NextLink from 'next/link'
+import { usePathname } from 'next/navigation'
 import {
-  Container,
   Box,
-  Link,
-  Stack,
-  Heading,
   Flex,
-  Menu,
-  MenuItem,
-  MenuList,
-  MenuButton,
+  HStack,
   IconButton,
-  useColorModeValue
+  Link,
+  Menu,
+  Portal
 } from '@chakra-ui/react'
-import { HamburgerIcon } from '@chakra-ui/icons'
+import { IoLogoGithub, IoLogoLinkedin, IoMenu } from 'react-icons/io5'
+import { GiCastle, GiScrollUnfurled, GiCrossedSwords } from 'react-icons/gi'
+import Logo from './logo'
+import MusicButton from './music-button'
 import ThemeToggleButton from './theme-toggle-button'
-import { IoCodeSlash, IoLogoGithub, IoLogoLinkedin, IoGameController, IoBook } from 'react-icons/io5'
+import { links } from '../lib/site'
 
-const LinkItem = ({ href, path, target, children, ...props }) => {
-  const active = path === href
-  const inactiveColor = useColorModeValue('gray.800', 'whiteAlpha.900')
-  return (
-    <Link
-      as={NextLink}
-      href={href}
-      scroll={false}
-      p={2}
-      target={target}
-      {...props}
-    >
-      {children}
-    </Link>
-  )
-}
+const navItems = [
+  { href: '/works', label: 'Projects', icon: GiScrollUnfurled },
+  { href: '/games', label: 'Games', icon: GiCrossedSwords }
+]
 
-const MenuLink = forwardRef((props, ref) => (
-  <Link ref={ref} as={NextLink} {...props} />
-))
+const externalItems = [
+  { href: links.github, label: 'GitHub', icon: IoLogoGithub },
+  { href: links.linkedin, label: 'LinkedIn', icon: IoLogoLinkedin }
+]
 
-const Navbar = props => {
-  const { path } = props
+const Navbar = () => {
+  const pathname = usePathname() || '/'
+  const isActive = href => pathname === href || pathname.startsWith(`${href}/`)
 
   return (
     <Box
+      as="header"
       position="fixed"
-      as="nav"
-      w="100%"
-      bg={useColorModeValue('#ffffff40', '#20202380')}
-      css={{ backdropFilter: 'blur(10px)' }}
-      zIndex={2}
-      {...props}
+      top={{ base: 3, md: 4 }}
+      insetX={0}
+      zIndex={20}
+      px={3}
     >
-      <Container
-        display="flex"
-        p={2}
-        maxW="container.md"
-        wrap="wrap"
+      <Flex
+        as="nav"
+        maxW="4xl"
+        mx="auto"
+        h={14}
+        pl={3}
+        pr={2}
         align="center"
-        justify="space-between"
+        gap={1}
+        bg="bg.nav"
+        borderWidth="2px"
+        borderColor="border.ink"
+        borderRadius="full"
+        boxShadow="card"
       >
-        <Flex align="center" mr={5}>
-          <Heading as="h1" size="lg" letterSpacing={'tighter'}>
-            <Logo />
-          </Heading>
-        </Flex>
+        <Logo />
 
-        <Stack
-          direction={{ base: 'column', md: 'row' }}
-          display={{ base: 'none', md: 'flex' }}
-          width={{ base: 'full', md: 'auto' }}
-          alignItems="center"
-          flexGrow={1}
-          mt={{ base: 4, md: 0 }}
-        >
-          <LinkItem 
-            href="/works" 
-            path={path} 
-            display="inline-flex"
-            alignItems="center"
-            style={{ gap: 4 }}
-            pl={2}
-          >
-            <IoCodeSlash/>
-            Projects
-          </LinkItem>
-          <LinkItem 
-            href="/games" 
-            path={path} 
-            display="inline-flex"
-            alignItems="center"
-            style={{ gap: 4 }}
-            pl={2}
-          >
-            <IoGameController/>
-            Games
-          </LinkItem>
-          <LinkItem 
-            href="/courses" 
-            path={path} 
-            display="inline-flex"
-            alignItems="center"
-            style={{ gap: 4 }}
-            pl={2}
-          >
-            <IoBook/>
-            Courses
-          </LinkItem>
-          <LinkItem
-            target="_blank"
-            href="https://github.com/AhmadHasbyBik"
-            path={path}
-            display="inline-flex"
-            alignItems="center"
-            style={{ gap: 4 }}
-            pl={2}
-          >
-            <IoLogoGithub />
-            Github
-          </LinkItem>
-          <LinkItem
-            target="_blank"
-            href="https://linkedin.com/in/abik-ahmad-3b0745204/"
-            path={path}
-            display="inline-flex"
-            alignItems="center"
-            style={{ gap: 4 }}
-            pl={2}
-          >
-            <IoLogoLinkedin />
-            LinkedIn
-          </LinkItem>
-        </Stack>
+        <HStack gap={1} ml="auto" display={{ base: 'none', md: 'flex' }}>
+          {navItems.map(({ href, label, icon: ItemIcon }) => {
+            const active = isActive(href)
+            return (
+              <Link
+                key={href}
+                asChild
+                px={3.5}
+                py={1.5}
+                gap={1.5}
+                borderRadius="full"
+                borderWidth="2px"
+                borderColor={active ? 'border.ink' : 'transparent'}
+                fontSize="sm"
+                fontWeight="semibold"
+                textDecoration="none"
+                bg={active ? 'brand.solid' : 'transparent'}
+                color={active ? 'brand.contrast' : 'fg.page'}
+                _hover={{
+                  bg: active ? 'brand.solid' : 'brand.subtle',
+                  textDecoration: 'none'
+                }}
+              >
+                <NextLink
+                  href={href}
+                  scroll={false}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  <ItemIcon />
+                  {label}
+                </NextLink>
+              </Link>
+            )
+          })}
+          <Box w="2px" h={5} bg="border.ink" mx={1} opacity={0.3} />
+          {externalItems.map(({ href, label, icon: ItemIcon }) => (
+            <IconButton
+              key={label}
+              asChild
+              aria-label={label}
+              variant="ghost"
+              borderRadius="full"
+              color="fg.page"
+            >
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                <ItemIcon />
+              </a>
+            </IconButton>
+          ))}
+        </HStack>
 
-        <Box flex={1} align="right">
+        <HStack gap={1} ml={{ base: 'auto', md: 1 }}>
+          <MusicButton />
           <ThemeToggleButton />
 
-          <Box ml={2} display={{ base: 'inline-block', md: 'none' }}>
-            <Menu isLazy id="navbar-menu">
-              <MenuButton
-                as={IconButton}
-                icon={<HamburgerIcon />}
-                variant="outline"
-                aria-label="Options"
-              />
-              <MenuList>
-                <MenuItem as={MenuLink} href="/works">
-                <IoCodeSlash />
-                  &nbsp;Projects
-                </MenuItem>
-
-                <MenuItem as={MenuLink} href="/games">
-                <IoGameController />
-                  &nbsp;Games
-                </MenuItem>
-
-                <MenuItem as={MenuLink} href="/courses">
-                <IoBook />
-                  &nbsp;Courses
-                </MenuItem>
-
-                <MenuItem
-                  as={Link}
-                  href="https://github.com/AhmadHasbyBik"
+          <Box display={{ base: 'inline-flex', md: 'none' }}>
+            <Menu.Root positioning={{ placement: 'bottom-end', gutter: 12 }}>
+              <Menu.Trigger asChild>
+                <IconButton
+                  variant="ghost"
+                  borderRadius="full"
+                  aria-label="Open menu"
+                  color="fg.page"
                 >
-                  <IoLogoGithub />
-                  &nbsp;Github
-                </MenuItem>
-
-                <MenuItem
-                  as={Link}
-                  href="https://linkedin.com/in/abik-ahmad-3b0745204/"
-                >
-                  <IoLogoLinkedin />
-                  &nbsp;LinkedIn
-                </MenuItem>
-              </MenuList>
-            </Menu>
+                  <IoMenu />
+                </IconButton>
+              </Menu.Trigger>
+              <Portal>
+                <Menu.Positioner>
+                  <Menu.Content
+                    minW="200px"
+                    borderRadius="2xl"
+                    p={2}
+                    bg="bg.card"
+                    borderWidth="2px"
+                    borderColor="border.ink"
+                    boxShadow="card"
+                  >
+                    {[
+                      { href: '/', label: 'Home', icon: GiCastle },
+                      ...navItems
+                    ].map(({ href, label, icon: ItemIcon }) => (
+                      <Menu.Item
+                        key={href}
+                        value={href}
+                        asChild
+                        borderRadius="xl"
+                        py={2.5}
+                        bg={
+                          (href === '/' ? pathname === '/' : isActive(href))
+                            ? 'brand.subtle'
+                            : undefined
+                        }
+                      >
+                        <NextLink href={href}>
+                          <ItemIcon />
+                          {label}
+                        </NextLink>
+                      </Menu.Item>
+                    ))}
+                    <Menu.Separator />
+                    {externalItems.map(({ href, label, icon: ItemIcon }) => (
+                      <Menu.Item
+                        key={label}
+                        value={label}
+                        asChild
+                        borderRadius="xl"
+                        py={2.5}
+                      >
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <ItemIcon />
+                          {label}
+                        </a>
+                      </Menu.Item>
+                    ))}
+                  </Menu.Content>
+                </Menu.Positioner>
+              </Portal>
+            </Menu.Root>
           </Box>
-        </Box>
-      </Container>
+        </HStack>
+      </Flex>
     </Box>
   )
 }

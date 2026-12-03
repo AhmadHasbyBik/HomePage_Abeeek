@@ -1,44 +1,54 @@
-import Link from 'next/link'
-import { Text, useColorModeValue } from '@chakra-ui/react'
-import FootprintIcon from './icons/footprint'
-import styled from '@emotion/styled'
+import NextLink from 'next/link'
+import Image from 'next/image'
+import { Box, Text } from '@chakra-ui/react'
+import catIcon from '../public/knight-cat-icon.png'
 
-const LogoBox = styled.span`
-  font-weight: bold;
-  font-size: 18px;
-  display: inline-flex;
-  align-items: center;
-  height: 30px;
-  line-height: 20px;
-  padding: 10px;
-
-  > svg {
-    transition: 200ms ease;
-  }
-
-  &:hover > svg {
-    transform: rotate(20deg);
-  }
-`
-
-const Logo = () => {
-  return (
-    (<Link href="/" scroll={false}>
-
-      <LogoBox>
-        <FootprintIcon />
-        <Text
-          color={useColorModeValue('gray.800', 'whiteAlpha.900')}
-          fontFamily='M PLUS Rounded 1c", sans-serif'
-          fontWeight="bold"
-          ml={3}
-        >
-          Abeeek
-        </Text>
-      </LogoBox>
-
-    </Link>)
-  );
-}
+const Logo = () => (
+  <NextLink href="/" scroll={false} aria-label="Abeeek, home">
+    <Box
+      as="span"
+      display="inline-flex"
+      alignItems="center"
+      gap={2}
+      h="40px"
+      pr={1}
+      css={{
+        '& .logo-img': { transition: 'transform 300ms ease' },
+        '&:hover .logo-img': { transform: 'rotate(-10deg) scale(1.08)' }
+      }}
+    >
+      <Box
+        className="logo-img"
+        boxSize="34px"
+        borderRadius="full"
+        borderWidth="2px"
+        borderColor="border.ink"
+        overflow="hidden"
+        bg="brand.solid"
+        flexShrink={0}
+      >
+        <Image
+          src={catIcon}
+          alt=""
+          width={34}
+          height={34}
+          priority
+          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+        />
+      </Box>
+      <Text
+        as="span"
+        fontFamily="heading"
+        fontWeight="semibold"
+        fontStyle="italic"
+        fontSize="xl"
+        letterSpacing="-0.02em"
+        css={{ fontVariationSettings: "'SOFT' 100, 'WONK' 1" }}
+      >
+        Abeeek
+      </Text>
+    </Box>
+  </NextLink>
+)
 
 export default Logo

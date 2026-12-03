@@ -1,56 +1,90 @@
 import NextLink from 'next/link'
 import Image from 'next/image'
-import { Box, Text, LinkBox, LinkOverlay } from '@chakra-ui/react'
-import { Global } from '@emotion/react'
+import { Box, Flex, LinkBox, LinkOverlay, Text } from '@chakra-ui/react'
+import { IoArrowForward } from 'react-icons/io5'
 
-export const GridItem = ({ children, href, title, thumbnail }) => (
-  <Box w="100%" textAlign="center">
-    <LinkBox cursor="pointer">
-      <Image
-        src={thumbnail}
-        alt={title}
-        className="grid-item-thumbnail"
-        placeholder="blur"
-        loading="lazy"
-      />
-      <LinkOverlay href={href} target="_blank">
-        <Text mt={2}>{title}</Text>
-      </LinkOverlay>
-      <Text fontSize={14}>{children}</Text>
-    </LinkBox>
-  </Box>
-)
-
-export const WorkGridItem = ({ children, id, title, thumbnail }) => (
-  <Box w="100%" textAlign="center">
-    <LinkBox
-      as={NextLink}
-      href={`/works/${id}`}
-      scroll={false}
-      cursor="pointer"
+export const GridItem = ({ children, href, title, thumbnail, label }) => (
+  <LinkBox
+    as="article"
+    h="full"
+    bg="bg.card"
+    borderWidth="2px"
+    borderColor="border.ink"
+    borderRadius="20px"
+    overflow="hidden"
+    boxShadow="card"
+    transition="transform 0.2s ease, box-shadow 0.2s ease"
+    css={{
+      '& .thumb img': { transition: 'transform 0.5s ease' },
+      '&:hover .thumb img': { transform: 'scale(1.05)' },
+      '& .go': { transition: 'transform 0.25s ease' },
+      '&:hover .go': { transform: 'translateX(4px)' }
+    }}
+    _hover={{
+      transform: 'translate(-3px, -3px)',
+      boxShadow: 'cardHover'
+    }}
+  >
+    <Box
+      className="thumb"
+      overflow="hidden"
+      aspectRatio={16 / 10}
+      bg="brand.subtle"
+      borderBottomWidth="2px"
+      borderColor="border.ink"
     >
       <Image
         src={thumbnail}
-        alt={title}
-        className="grid-item-thumbnail"
+        alt=""
         placeholder="blur"
+        sizes="(max-width: 768px) 100vw, 480px"
+        style={{ width: '100%', height: '100%', objectFit: 'cover' }}
       />
-      <LinkOverlay as="div" href={`/works/${id}`}>
-        <Text mt={2} fontSize={20}>
-          {title}
+    </Box>
+    <Flex p={5} align="flex-end" justify="space-between" gap={4}>
+      <Box>
+        {label && (
+          <Text
+            fontFamily="heading"
+            fontStyle="italic"
+            fontSize="sm"
+            color="brand.fg"
+            mb={0.5}
+          >
+            {label}
+          </Text>
+        )}
+        <LinkOverlay asChild>
+          <NextLink href={href} scroll={false}>
+            <Text
+              fontSize="2xl"
+              fontFamily="heading"
+              fontWeight="semibold"
+              letterSpacing="-0.02em"
+              lineHeight="1.15"
+            >
+              {title}
+            </Text>
+          </NextLink>
+        </LinkOverlay>
+        <Text fontSize="sm" color="fg.soft" mt={1}>
+          {children}
         </Text>
-      </LinkOverlay>
-      <Text fontSize={14}>{children}</Text>
-    </LinkBox>
-  </Box>
-)
-
-export const GridItemStyle = () => (
-  <Global
-    styles={`
-      .grid-item-thumbnail {
-        border-radius: 12px;
-      }
-    `}
-  />
+      </Box>
+      <Box
+        className="go"
+        display="grid"
+        placeItems="center"
+        boxSize={10}
+        borderRadius="full"
+        borderWidth="2px"
+        borderColor="border.ink"
+        bg="brand.solid"
+        color="brand.contrast"
+        flexShrink={0}
+      >
+        <IoArrowForward />
+      </Box>
+    </Flex>
+  </LinkBox>
 )
