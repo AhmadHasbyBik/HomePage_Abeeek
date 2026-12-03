@@ -1,39 +1,332 @@
-/* ---------- Page backdrop: paper grain + a faint heraldic lattice ---------- */
-.page-backdrop {
+/* ---------- Kingdom backdrop ---------- */
+.kingdom {
+  --sky-top: #fbd3de;
+  --sky-mid: #fde9ee;
+  --sky-bottom: #fff7f4;
+  --hill-far: #f8d6df;
+  --castle: #efbdcb;
+  --castle-roof: #e39fb3;
+  --castle-window: #d98aa1;
+  --castle-gate: #c97a92;
+  --flag: #e06386;
+  --hill-near: #f4c8d4;
+  --tree: #eab0c0;
+  --cloud: rgba(255, 255, 255, 0.9);
+  --banner: #e06386;
+  --banner-gold: #d4a72c;
+  --dragon: rgba(200, 70, 108, 0.32);
+
   position: fixed;
   inset: 0;
   z-index: -1;
-  pointer-events: none;
   overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    var(--sky-top) 0%,
+    var(--sky-mid) 38%,
+    var(--sky-bottom) 72%
+  );
 }
 
-.page-backdrop::before {
+.dark .kingdom {
+  --sky-top: #0c0812;
+  --sky-mid: #170e1b;
+  --sky-bottom: #211322;
+  --hill-far: #2a1828;
+  --castle: #34202f;
+  --castle-roof: #432638;
+  --castle-window: #ffc95e;
+  --castle-gate: #1a0f19;
+  --flag: #b8323f;
+  --hill-near: #1d121d;
+  --tree: #261725;
+  --cloud: rgba(255, 255, 255, 0.05);
+  --banner: #7d1f3a;
+  --banner-gold: #c99a2a;
+  --dragon: rgba(184, 50, 63, 0.45);
+}
+
+/* paper grain over everything */
+.kingdom::after {
   content: '';
   position: absolute;
   inset: 0;
-  color: rgba(200, 70, 108, 0.1);
-  background-image:
-    repeating-linear-gradient(45deg, currentColor 0 1px, transparent 1px 34px),
-    repeating-linear-gradient(-45deg, currentColor 0 1px, transparent 1px 34px);
-  mask-image: linear-gradient(180deg, #000, transparent 55%);
-}
-
-.page-backdrop::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: 0.35;
+  opacity: 0.3;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.35 0 0 0 0 0.4 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.dark .page-backdrop::before {
-  color: rgba(245, 168, 188, 0.06);
+.dark .kingdom::after {
+  mix-blend-mode: screen;
+  opacity: 0.1;
 }
 
-.dark .page-backdrop::after {
-  mix-blend-mode: screen;
-  opacity: 0.12;
+/* sun by day, moon and stars by night */
+.kingdom-sun {
+  position: absolute;
+  top: 7%;
+  right: 8%;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fff6dc 0 26%,
+    rgba(255, 222, 160, 0.55) 30%,
+    rgba(255, 210, 170, 0.18) 52%,
+    transparent 70%
+  );
+}
+
+.kingdom-moon,
+.kingdom-stars {
+  display: none;
+}
+
+.dark .kingdom-sun {
+  display: none;
+}
+
+.dark .kingdom-moon {
+  display: block;
+  position: absolute;
+  top: 9%;
+  right: 10%;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  box-shadow:
+    inset -16px 6px 0 0 #f6e7c1,
+    0 0 60px 10px rgba(246, 231, 193, 0.08);
+}
+
+.dark .kingdom-stars {
+  display: block;
+  position: absolute;
+  inset: 0 0 40% 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 8% 18%, #fff, transparent),
+    radial-gradient(1px 1px at 18% 42%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 27% 12%, #fff, transparent),
+    radial-gradient(1px 1px at 36% 30%, #fff, transparent),
+    radial-gradient(1px 1px at 47% 8%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 58% 24%, #fff, transparent),
+    radial-gradient(1px 1px at 66% 46%, #fff, transparent),
+    radial-gradient(1px 1px at 74% 6%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 92% 34%, #fff, transparent),
+    radial-gradient(1px 1px at 12% 70%, #fff, transparent),
+    radial-gradient(1px 1px at 84% 64%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 52% 60%, #fff, transparent);
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+/* drifting clouds */
+.cloud {
+  position: absolute;
+  left: 0;
+  width: 200px;
+  fill: var(--cloud);
+  animation: drift linear infinite;
+}
+
+.cloud-1 {
+  top: 12%;
+  width: 220px;
+  animation-duration: 110s;
+  animation-delay: -30s;
+}
+
+.cloud-2 {
+  top: 26%;
+  width: 150px;
+  animation-duration: 150s;
+  animation-delay: -95s;
+  opacity: 0.8;
+}
+
+.cloud-3 {
+  top: 6%;
+  width: 120px;
+  animation-duration: 180s;
+  animation-delay: -140s;
+  opacity: 0.7;
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-260px);
+  }
+  to {
+    transform: translateX(calc(100vw + 40px));
+  }
+}
+
+/* a dragon crossing the sky now and then */
+.kingdom-dragon {
+  position: absolute;
+  top: 17%;
+  left: 0;
+  font-size: 56px;
+  color: var(--dragon);
+  animation: dragon-fly 46s linear infinite;
+  animation-delay: -8s;
+}
+
+.kingdom-dragon svg {
+  transform: scaleX(-1);
+  animation: dragon-bob 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes dragon-fly {
+  0% {
+    transform: translate(-120px, 0);
+  }
+  45% {
+    transform: translate(calc(100vw + 120px), -40px);
+  }
+  100% {
+    transform: translate(calc(100vw + 120px), -40px);
+  }
+}
+
+@keyframes dragon-bob {
+  from {
+    translate: 0 -6px;
+  }
+  to {
+    translate: 0 6px;
+  }
+}
+
+/* royal banners hanging in the side margins of wide screens */
+.royal-banner {
+  display: none;
+  position: absolute;
+  top: -6px;
+  width: 64px;
+  height: auto;
+  transform-origin: 50% 0;
+  animation: sway 7s ease-in-out infinite alternate;
+  filter: drop-shadow(3px 4px 0 rgba(31, 23, 32, 0.18));
+}
+
+.royal-banner-left {
+  left: calc((100vw - 64rem) / 4 - 32px);
+}
+
+.royal-banner-right {
+  right: calc((100vw - 64rem) / 4 - 32px);
+  animation-delay: -3.5s;
+}
+
+.banner-cloth {
+  fill: var(--banner);
+}
+
+.banner-trim {
+  stroke: var(--banner-gold);
+  stroke-width: 2;
+}
+
+.banner-gold {
+  fill: var(--banner-gold);
+}
+
+@media (min-width: 1200px) {
+  .royal-banner {
+    display: block;
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: rotate(-1.6deg);
+  }
+  to {
+    transform: rotate(1.6deg);
+  }
+}
+
+/* castle on the hills */
+.kingdom-land {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(150px, 32vh, 330px);
+}
+
+.hill-far {
+  fill: var(--hill-far);
+}
+
+.hill-near {
+  fill: var(--hill-near);
+}
+
+.castle-far,
+.castle-wall {
+  fill: var(--castle);
+}
+
+.castle-far {
+  opacity: 0.8;
+}
+
+.castle-roof {
+  fill: var(--castle-roof);
+}
+
+.castle-window {
+  fill: var(--castle-window);
+}
+
+.dark .castle-window {
+  filter: drop-shadow(0 0 4px rgba(255, 201, 94, 0.8));
+}
+
+.castle-gate {
+  fill: var(--castle-gate);
+}
+
+.castle-pole {
+  stroke: var(--castle-roof);
+  stroke-width: 2.5;
+}
+
+.castle-flag {
+  fill: var(--flag);
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: flag-wave 1.8s ease-in-out infinite alternate;
+}
+
+.trees {
+  fill: var(--tree);
+}
+
+@keyframes flag-wave {
+  from {
+    transform: skewY(-8deg) scaleX(0.9);
+  }
+  to {
+    transform: skewY(8deg) scaleX(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .kingdom-dragon,
+  .kingdom-dragon svg,
+  .royal-banner,
+  .castle-flag,
+  .dark .kingdom-stars {
+    animation: none;
+  }
+  .kingdom-dragon {
+    display: none;
+  }
 }
 
 /* ---------- 3D scene ---------- */
@@ -347,5 +640,24 @@
   .eq span {
     animation: none;
     transform: scaleY(0.7);
+  }
+}
+
+/* ---------- Goblin Smash score pop ---------- */
+.pop-score {
+  animation: pop-score 0.6s ease-out forwards;
+}
+
+@keyframes pop-score {
+  from {
+    transform: translate(-50%, 6px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(-50%, -16px);
+    opacity: 0;
   }
 }

@@ -82,7 +82,7 @@ export default function RootLayout({ children }) {
             <Container
               maxW="5xl"
               pt={{ base: 24, md: 28 }}
-              pb={10}
+              pb="calc(clamp(150px, 32vh, 330px) + 12px)"
               px={{ base: 4, md: 6 }}
             >
               {children}
