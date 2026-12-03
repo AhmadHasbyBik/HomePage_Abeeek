@@ -11,21 +11,16 @@ import {
   Menu,
   Portal
 } from '@chakra-ui/react'
-import {
-  IoCodeSlash,
-  IoGameController,
-  IoHome,
-  IoLogoGithub,
-  IoLogoLinkedin,
-  IoMenu
-} from 'react-icons/io5'
+import { IoLogoGithub, IoLogoLinkedin, IoMenu } from 'react-icons/io5'
+import { GiCastle, GiScrollUnfurled, GiCrossedSwords } from 'react-icons/gi'
 import Logo from './logo'
+import MusicButton from './music-button'
 import ThemeToggleButton from './theme-toggle-button'
 import { links } from '../lib/site'
 
 const navItems = [
-  { href: '/works', label: 'Projects', icon: IoCodeSlash },
-  { href: '/games', label: 'Games', icon: IoGameController }
+  { href: '/works', label: 'Projects', icon: GiScrollUnfurled },
+  { href: '/games', label: 'Games', icon: GiCrossedSwords }
 ]
 
 const externalItems = [
@@ -56,11 +51,10 @@ const Navbar = () => {
         align="center"
         gap={1}
         bg="bg.nav"
-        backdropFilter="blur(18px) saturate(180%)"
-        borderWidth="1px"
-        borderColor="border.card"
+        borderWidth="2px"
+        borderColor="border.ink"
         borderRadius="full"
-        boxShadow="0 10px 40px -18px rgba(29,23,32,0.45)"
+        boxShadow="card"
       >
         <Logo />
 
@@ -72,11 +66,13 @@ const Navbar = () => {
                 key={href}
                 asChild
                 px={3.5}
-                py={2}
+                py={1.5}
                 gap={1.5}
                 borderRadius="full"
+                borderWidth="2px"
+                borderColor={active ? 'border.ink' : 'transparent'}
                 fontSize="sm"
-                fontWeight="medium"
+                fontWeight="semibold"
                 textDecoration="none"
                 bg={active ? 'brand.solid' : 'transparent'}
                 color={active ? 'brand.contrast' : 'fg.page'}
@@ -96,7 +92,7 @@ const Navbar = () => {
               </Link>
             )
           })}
-          <Box w="1px" h={5} bg="border.card" mx={1} />
+          <Box w="2px" h={5} bg="border.ink" mx={1} opacity={0.3} />
           {externalItems.map(({ href, label, icon: ItemIcon }) => (
             <IconButton
               key={label}
@@ -114,6 +110,7 @@ const Navbar = () => {
         </HStack>
 
         <HStack gap={1} ml={{ base: 'auto', md: 1 }}>
+          <MusicButton />
           <ThemeToggleButton />
 
           <Box display={{ base: 'inline-flex', md: 'none' }}>
@@ -134,12 +131,13 @@ const Navbar = () => {
                     minW="200px"
                     borderRadius="2xl"
                     p={2}
-                    bg="bg.page"
-                    borderWidth="1px"
-                    borderColor="border.card"
+                    bg="bg.card"
+                    borderWidth="2px"
+                    borderColor="border.ink"
+                    boxShadow="card"
                   >
                     {[
-                      { href: '/', label: 'Home', icon: IoHome },
+                      { href: '/', label: 'Home', icon: GiCastle },
                       ...navItems
                     ].map(({ href, label, icon: ItemIcon }) => (
                       <Menu.Item

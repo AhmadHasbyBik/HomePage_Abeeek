@@ -1,36 +1,49 @@
-import { Grid, Heading, Text } from '@chakra-ui/react'
+import { Box, Grid, Heading, Text } from '@chakra-ui/react'
 import Card from './card'
 import Eyebrow from './eyebrow'
-import LazyVoxelCat from './voxel-cat-lazy'
+import LazyKnightScene from './knight-scene-lazy'
 
-// Title tile + a small 3D cat tile, used on list pages
+// Title panel + a small window onto the knight cat's island, for list pages
 const PageHeader = ({ eyebrow, title, children }) => (
-  <Grid templateColumns={{ base: '1fr', md: '1fr 280px' }} gap={4} mb={10}>
+  <Grid
+    templateColumns={{ base: '1fr', md: '1fr 300px' }}
+    gap={{ base: 4, md: 5 }}
+    mb={{ base: 10, md: 14 }}
+  >
     <Card
       display="flex"
       flexDirection="column"
       justifyContent="flex-end"
-      minH={{ md: '240px' }}
+      minH={{ md: '260px' }}
+      p={{ base: 6, md: 8 }}
     >
-      <Eyebrow mb={2}>{eyebrow}</Eyebrow>
+      <Eyebrow mb={1}>{eyebrow}</Eyebrow>
       <Heading
         as="h1"
         fontFamily="heading"
-        fontWeight="bold"
-        fontSize={{ base: '4xl', md: '5xl' }}
+        fontWeight="semibold"
+        fontSize={{ base: '5xl', md: '7xl' }}
         letterSpacing="-0.04em"
-        lineHeight="1"
+        lineHeight="0.95"
+        css={{ fontVariationSettings: "'SOFT' 50, 'opsz' 144" }}
       >
         {title}
       </Heading>
       {children && (
-        <Text color="fg.soft" mt={3} maxW="48ch">
+        <Text color="fg.soft" mt={4} maxW="48ch">
           {children}
         </Text>
       )}
     </Card>
-    <Card p={0} minH={{ base: '220px', md: '240px' }} overflow="hidden">
-      <LazyVoxelCat padTop={16} padBottom={16} />
+    <Card
+      p={0}
+      minH={{ base: '240px', md: '260px' }}
+      overflow="hidden"
+      bg="bg.hero"
+    >
+      <Box className="scene-sky" position="absolute" inset={0} />
+      <Box className="scene-stars" />
+      <LazyKnightScene padTop={10} padBottom={10} />
     </Card>
   </Grid>
 )

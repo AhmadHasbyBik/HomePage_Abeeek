@@ -6,7 +6,8 @@ import {
   SimpleGrid,
   VStack
 } from '@chakra-ui/react'
-import { IoCodeSlash, IoGameController, IoLogoGithub } from 'react-icons/io5'
+import { IoGameController, IoLogoGithub } from 'react-icons/io5'
+import { GiScrollUnfurled } from 'react-icons/gi'
 import Card from '../../components/card'
 import PageHeader from '../../components/page-header'
 import Section from '../../components/section'
@@ -20,7 +21,7 @@ export default function Works() {
   return (
     <>
       <Section mb="0">
-        <PageHeader eyebrow="Work" title="Projects">
+        <PageHeader eyebrow="The scrolls" title="Projects">
           Things I&apos;ve designed and built, from web apps to AI experiments.
         </PageHeader>
       </Section>
@@ -31,11 +32,15 @@ export default function Works() {
             <EmptyState.Root size="md">
               <EmptyState.Content>
                 <EmptyState.Indicator color="brand.fg">
-                  <IoCodeSlash />
+                  <GiScrollUnfurled />
                 </EmptyState.Indicator>
                 <VStack textAlign="center">
-                  <EmptyState.Title fontFamily="heading" fontSize="xl">
-                    Projects coming soon
+                  <EmptyState.Title
+                    fontFamily="heading"
+                    fontWeight="semibold"
+                    fontSize="2xl"
+                  >
+                    The scrolls are still being written
                   </EmptyState.Title>
                   <EmptyState.Description color="fg.soft">
                     I&apos;m curating my latest work. Meanwhile, check out my
@@ -68,7 +73,7 @@ export default function Works() {
           </Card>
         </Section>
       ) : (
-        <SimpleGrid columns={{ base: 1, md: 2 }} gap={4}>
+        <SimpleGrid columns={{ base: 1, md: 2 }} gap={6}>
           {projects.map((project, i) => (
             <Section key={project.id} delay={i * 0.08} mb="0">
               <GridItem

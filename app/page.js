@@ -7,27 +7,24 @@ import {
   Grid,
   Heading,
   HStack,
-  SimpleGrid,
   Stack,
   Text
 } from '@chakra-ui/react'
 import {
   IoArrowForward,
-  IoGameController,
   IoLocationSharp,
   IoLogoGithub,
-  IoLogoLinkedin,
-  IoRibbon
+  IoLogoLinkedin
 } from 'react-icons/io5'
+import { GiBroadsword, GiDragonHead, GiLaurelCrown } from 'react-icons/gi'
 import Card from '../components/card'
 import Eyebrow from '../components/eyebrow'
 import Experience from '../components/experience'
+import LazyKnightScene from '../components/knight-scene-lazy'
 import Marquee from '../components/marquee'
-import Paragraph from '../components/paragraph'
 import Section from '../components/section'
 import SectionTitle from '../components/section-title'
 import Skills from '../components/skills'
-import LazyVoxelCat from '../components/voxel-cat-lazy'
 import {
   bio,
   certifications,
@@ -38,68 +35,85 @@ import {
 import avatar from '../public/images/abik-avatar.jpg'
 
 const allSkills = skillGroups.flatMap(g => g.skills)
-const half = Math.ceil(allSkills.length / 2)
 
 const stats = [
   {
     value: `${new Date().getFullYear() - profile.careerStart}+`,
-    label: 'years building'
+    label: 'years in the field'
   },
-  { value: experiences.length, label: 'roles' },
-  { value: allSkills.length, label: 'tools' }
+  { value: experiences.length, label: 'quests taken' },
+  { value: allSkills.length, label: 'tools mastered' }
 ]
+
+// Small ink-outlined label floating over the 3D scene
+const SceneTag = ({ icon: TagIcon, children, ...props }) => (
+  <HStack
+    position="absolute"
+    gap={1.5}
+    px={3}
+    py={1.5}
+    bg="bg.card"
+    borderWidth="2px"
+    borderColor="border.ink"
+    borderRadius="full"
+    boxShadow="chip"
+    fontSize={{ base: 'xs', md: 'sm' }}
+    fontWeight="semibold"
+    pointerEvents="none"
+    {...props}
+  >
+    <TagIcon size={15} />
+    <Text as="span">{children}</Text>
+  </HStack>
+)
 
 export default function Home() {
   return (
     <>
-      {/* ---------- Bento hero ---------- */}
-      <Section mb="4rem">
-        <Grid templateColumns={{ base: '1fr', md: 'repeat(6, 1fr)' }} gap={4}>
-          {/* 3D disco cat */}
+      {/* ---------- Hero ---------- */}
+      <Section mb="clamp(3.5rem, 8vw, 5rem)">
+        <Grid
+          templateColumns={{ base: '1fr', md: 'repeat(12, 1fr)' }}
+          gap={{ base: 4, md: 5 }}
+        >
+          {/* The knight cat and the dragon */}
           <Card
-            gridColumn={{ md: 'span 4' }}
+            gridColumn={{ md: 'span 7' }}
             gridRow={{ md: 'span 2' }}
             p={0}
-            minH={{ base: '340px', sm: '400px', md: '460px' }}
+            minH={{ base: '380px', sm: '440px', md: '520px' }}
             overflow="hidden"
-            bg="bg.card"
+            bg="bg.hero"
           >
-            <Box className="cat-stage" position="absolute" inset={0} />
-            <LazyVoxelCat />
-            <Box position="absolute" top={5} left={6} pointerEvents="none">
-              <Eyebrow>abeeek.exe · disco mode</Eyebrow>
-            </Box>
-            <Box
-              position="absolute"
-              bottom={5}
-              left={6}
-              right={6}
-              pointerEvents="none"
+            <Box className="scene-sky" position="absolute" inset={0} />
+            <Box className="scene-stars" />
+            <LazyKnightScene padTop={24} padBottom={64} />
+            <SceneTag
+              icon={GiBroadsword}
+              bottom={4}
+              left="50%"
+              transform="translateX(-50%)"
+              whiteSpace="nowrap"
             >
-              <Text
-                fontFamily="heading"
-                fontWeight="bold"
-                fontSize={{ base: '2xl', md: '3xl' }}
-                letterSpacing="-0.03em"
-              >
-                {profile.greeting}
-              </Text>
-              <Text fontSize="sm" color="fg.soft">
-                Drag to spin the cat.
-              </Text>
-            </Box>
+              Tap to swing · drag to spin
+            </SceneTag>
           </Card>
 
-          {/* Profile */}
-          <Card gridColumn={{ md: 'span 2' }}>
-            <Flex direction="column" h="full" gap={4}>
+          {/* Introduction */}
+          <Card
+            gridColumn={{ md: 'span 5' }}
+            p={{ base: 6, md: 7 }}
+            display="flex"
+            flexDirection="column"
+          >
+            <Flex align="center" justify="space-between" gap={3} mb={6}>
               <Box
-                boxSize="76px"
+                boxSize={{ base: '68px', md: '76px' }}
                 borderRadius="full"
                 overflow="hidden"
-                borderWidth="3px"
-                borderColor="brand.solid"
-                boxShadow="0 10px 30px -10px rgba(224,106,125,0.7)"
+                borderWidth="2px"
+                borderColor="border.ink"
+                boxShadow="chip"
                 flexShrink={0}
               >
                 <Image
@@ -112,105 +126,143 @@ export default function Home() {
                   style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                 />
               </Box>
-              <Box>
-                <Heading
-                  as="h1"
-                  fontFamily="heading"
-                  fontWeight="bold"
-                  fontSize="2xl"
-                  letterSpacing="-0.03em"
-                  lineHeight="1.1"
-                >
-                  {profile.name}
-                </Heading>
-                <Text mt={1}>{profile.role}</Text>
-                <Text fontSize="sm" color="fg.soft">
-                  {profile.tagline}
-                </Text>
-              </Box>
-              <HStack gap={1.5} fontSize="sm" color="fg.soft" mt="auto">
+              <HStack
+                gap={1.5}
+                px={3}
+                py={1.5}
+                borderRadius="full"
+                borderWidth="1.5px"
+                borderColor="border.ink"
+                bg="brand.subtle"
+                fontSize="xs"
+                fontWeight="semibold"
+                whiteSpace="nowrap"
+              >
                 <IoLocationSharp />
-                <Text>{profile.location}</Text>
+                <Text as="span">{profile.location}</Text>
               </HStack>
+            </Flex>
+            <Heading
+              as="h1"
+              fontFamily="heading"
+              fontWeight="semibold"
+              fontSize={{ base: '4xl', md: '5xl' }}
+              letterSpacing="-0.035em"
+              lineHeight="1"
+              css={{ fontVariationSettings: "'SOFT' 50, 'opsz' 144" }}
+            >
+              {profile.name}
+            </Heading>
+            <Text mt={4} fontSize={{ base: 'md', md: 'lg' }} lineHeight="1.6">
+              {profile.role}{' '}
+              <Text as="span" fontFamily="heading" fontStyle="italic">
+                slaying bugs since {profile.careerStart}
+              </Text>
+              . Fullstack with Next.js, Express &amp; Golang.
+            </Text>
+            <Flex gap={3} mt="auto" pt={6} flexWrap="wrap">
+              <Button
+                asChild
+                borderRadius="full"
+                flex={{ base: 1, sm: 'none' }}
+              >
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <IoLogoLinkedin /> LinkedIn
+                </a>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                borderRadius="full"
+                flex={{ base: 1, sm: 'none' }}
+              >
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <IoLogoGithub /> GitHub
+                </a>
+              </Button>
             </Flex>
           </Card>
 
           {/* Stats */}
-          <Card gridColumn={{ md: 'span 2' }}>
-            <SimpleGrid columns={3} gap={2} h="full" alignItems="center">
-              {stats.map(stat => (
-                <Box key={stat.label} textAlign="center">
+          <Card gridColumn={{ md: 'span 5' }} p={0} bg="brand.subtle">
+            <Grid templateColumns="repeat(3, 1fr)" h="full">
+              {stats.map((stat, i) => (
+                <Flex
+                  key={stat.label}
+                  direction="column"
+                  justify="center"
+                  align="center"
+                  textAlign="center"
+                  px={2}
+                  py={{ base: 5, md: 6 }}
+                  borderLeftWidth={i === 0 ? 0 : '2px'}
+                  borderLeftStyle="dashed"
+                  borderColor="border.ink"
+                >
                   <Text
-                    className="disco-text"
                     fontFamily="heading"
-                    fontWeight="bold"
-                    fontSize={{ base: '3xl', md: '3xl' }}
+                    fontStyle="italic"
+                    fontWeight="semibold"
+                    fontSize={{ base: '4xl', md: '5xl' }}
                     lineHeight="1"
+                    color="brand.fg"
                   >
                     {stat.value}
                   </Text>
-                  <Text fontSize="xs" color="fg.soft" mt={1}>
+                  <Text fontSize="xs" fontWeight="medium" mt={2} maxW="10ch">
                     {stat.label}
                   </Text>
-                </Box>
+                </Flex>
               ))}
-            </SimpleGrid>
+            </Grid>
           </Card>
 
-          {/* About */}
-          <Card gridColumn={{ md: 'span 4' }}>
-            <Eyebrow mb={3}>About me</Eyebrow>
-            <Paragraph>{profile.about}</Paragraph>
-          </Card>
-
-          {/* Connect */}
-          <Card gridColumn={{ md: 'span 2' }}>
-            <Flex direction="column" h="full" gap={3}>
-              <Eyebrow>Let&apos;s connect</Eyebrow>
-              <Text
+          {/* Prologue */}
+          <Card gridColumn={{ md: 'span 12' }} p={{ base: 6, md: 8 }}>
+            <Eyebrow mb={2}>Prologue</Eyebrow>
+            <Text
+              fontSize={{ base: 'md', md: 'lg' }}
+              lineHeight="1.8"
+              textWrap="pretty"
+            >
+              <Box
+                as="span"
+                float="left"
                 fontFamily="heading"
-                fontWeight="bold"
-                fontSize="xl"
-                lineHeight="short"
+                fontWeight="semibold"
+                fontSize="4.2em"
+                lineHeight="0.85"
+                mr="0.1em"
+                mt="0.06em"
+                color="brand.fg"
+                aria-hidden="true"
               >
-                Have an idea? Let&apos;s build it together.
-              </Text>
-              <Stack gap={2} mt="auto">
-                <Button asChild borderRadius="full" w="full">
-                  <a
-                    href={profile.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <IoLogoLinkedin /> LinkedIn
-                  </a>
-                </Button>
-                <Button asChild variant="outline" borderRadius="full" w="full">
-                  <a
-                    href={profile.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <IoLogoGithub /> GitHub
-                  </a>
-                </Button>
-              </Stack>
-            </Flex>
-          </Card>
-
-          {/* Skill strip */}
-          <Card gridColumn={{ md: 'span 6' }} px={0} py={4}>
-            <Stack gap={2}>
-              <Marquee items={allSkills.slice(0, half)} speed={55} />
-              <Marquee items={allSkills.slice(half)} speed={60} reverse />
-            </Stack>
+                {profile.about[0]}
+              </Box>
+              <Box as="span" srOnly>
+                {profile.about[0]}
+              </Box>
+              {profile.about.slice(1)}
+            </Text>
           </Card>
         </Grid>
+
+        <Box mt={{ base: 10, md: 12 }}>
+          <Marquee items={allSkills} />
+        </Box>
       </Section>
 
       {/* ---------- Experience ---------- */}
       <Section>
-        <SectionTitle index="01" eyebrow="Experience">
+        <SectionTitle chapter="I" eyebrow="The chronicle">
           Where I&apos;ve worked
         </SectionTitle>
         <Experience items={experiences} />
@@ -218,49 +270,97 @@ export default function Home() {
 
       {/* ---------- Background ---------- */}
       <Section>
-        <SectionTitle index="02" eyebrow="Background">
-          Education &amp; certifications
+        <SectionTitle chapter="II" eyebrow="Schooling & honours">
+          Background
         </SectionTitle>
-        <Grid templateColumns={{ base: '1fr', md: '1fr 1fr' }} gap={4}>
-          <Card>
-            <Eyebrow mb={4}>Bio</Eyebrow>
-            <Stack gap={4}>
-              {bio.map(item => (
+        <Grid
+          templateColumns={{ base: '1fr', md: '7fr 5fr' }}
+          gap={{ base: 5, md: 6 }}
+          alignItems="start"
+        >
+          <Card p={{ base: 5, md: 7 }}>
+            <Text
+              fontFamily="heading"
+              fontWeight="semibold"
+              fontSize="2xl"
+              mb={5}
+            >
+              Milestones
+            </Text>
+            <Stack as="ol" gap={0} listStyleType="none">
+              {bio.map((item, i) => (
                 <Grid
+                  as="li"
                   key={`${item.year}-${item.text}`}
-                  templateColumns="104px 1fr"
-                  gap={3}
+                  templateColumns="14px 1fr"
+                  gap={4}
                 >
-                  <Text
-                    fontFamily="mono"
-                    fontSize="xs"
-                    color="brand.fg"
-                    pt="3px"
-                  >
-                    {item.year}
-                  </Text>
-                  <Text fontSize="sm">{item.text}</Text>
+                  <Flex direction="column" align="center">
+                    <Box
+                      boxSize="14px"
+                      mt="5px"
+                      borderRadius="full"
+                      borderWidth="2px"
+                      borderColor="border.ink"
+                      bg={i === bio.length - 1 ? 'brand.solid' : 'bg.card'}
+                      flexShrink={0}
+                    />
+                    {i < bio.length - 1 && (
+                      <Box
+                        flex="1"
+                        borderLeftWidth="2px"
+                        borderLeftStyle="dotted"
+                        borderColor="border.ink"
+                        opacity={0.5}
+                        my={1}
+                      />
+                    )}
+                  </Flex>
+                  <Box pb={i < bio.length - 1 ? 5 : 0}>
+                    <Text
+                      fontFamily="heading"
+                      fontStyle="italic"
+                      fontWeight="semibold"
+                      color="brand.fg"
+                      lineHeight="1.4"
+                    >
+                      {item.year}
+                    </Text>
+                    <Text fontSize="sm" mt={0.5} lineHeight="1.65">
+                      {item.text}
+                    </Text>
+                  </Box>
                 </Grid>
               ))}
             </Stack>
           </Card>
-          <Card>
-            <Eyebrow mb={4}>Certifications</Eyebrow>
-            <Stack gap={4}>
+
+          <Card p={{ base: 5, md: 7 }} bg="brand.subtle">
+            <Text
+              fontFamily="heading"
+              fontWeight="semibold"
+              fontSize="2xl"
+              mb={5}
+            >
+              Honours
+            </Text>
+            <Stack as="ul" gap={4} listStyleType="none">
               {certifications.map(cert => (
-                <HStack key={cert.name} align="flex-start" gap={3}>
+                <HStack as="li" key={cert.name} align="flex-start" gap={3}>
                   <Box
                     display="grid"
                     placeItems="center"
-                    boxSize={8}
-                    borderRadius="xl"
-                    bg="brand.subtle"
-                    color="brand.fg"
+                    boxSize={9}
+                    borderRadius="full"
+                    borderWidth="2px"
+                    borderColor="border.ink"
+                    bg="gold"
+                    color="ink"
                     flexShrink={0}
                   >
-                    <IoRibbon />
+                    <GiLaurelCrown size={18} />
                   </Box>
-                  <Box>
+                  <Box minW={0}>
                     <Text
                       fontSize="sm"
                       fontWeight="semibold"
@@ -268,7 +368,7 @@ export default function Home() {
                     >
                       {cert.name}
                     </Text>
-                    <Text fontSize="xs" color="fg.soft" mt={0.5}>
+                    <Text fontSize="xs" color="fg.soft" mt={1}>
                       {cert.issuer} · {cert.date}
                     </Text>
                   </Box>
@@ -279,56 +379,73 @@ export default function Home() {
         </Grid>
       </Section>
 
-      {/* ---------- Toolbox ---------- */}
+      {/* ---------- Skills ---------- */}
       <Section>
-        <SectionTitle index="03" eyebrow="Toolbox">
+        <SectionTitle chapter="III" eyebrow="The armoury">
           Skills &amp; tools
         </SectionTitle>
         <Skills groups={skillGroups} />
       </Section>
 
-      {/* ---------- Games CTA ---------- */}
+      {/* ---------- Side quests ---------- */}
       <Section mb="0">
-        <Card className="disco-border" p={{ base: 6, md: 8 }}>
+        <Card
+          bg="dragon"
+          color="#fff7f4"
+          p={{ base: 6, md: 10 }}
+          overflow="hidden"
+        >
+          <Box
+            position="absolute"
+            right={{ base: '-30px', md: '-10px' }}
+            bottom={{ base: '-30px', md: '-40px' }}
+            opacity={0.14}
+            pointerEvents="none"
+            aria-hidden="true"
+          >
+            <GiDragonHead size={220} />
+          </Box>
           <Flex
+            position="relative"
             direction={{ base: 'column', md: 'row' }}
             align={{ base: 'flex-start', md: 'center' }}
             justify="space-between"
-            gap={5}
+            gap={6}
           >
-            <HStack gap={4} align="center">
-              <Box
-                display="grid"
-                placeItems="center"
-                boxSize={14}
-                borderRadius="2xl"
-                bg="brand.solid"
-                color="brand.contrast"
-                flexShrink={0}
+            <Box>
+              <Text
+                fontFamily="heading"
+                fontStyle="italic"
+                fontSize="lg"
+                opacity={0.85}
               >
-                <IoGameController size={28} />
-              </Box>
-              <Box>
-                <Text fontFamily="heading" fontWeight="bold" fontSize="xl">
-                  Need a break?
-                </Text>
-                <Text fontSize="sm" color="fg.soft">
-                  Play a few quick browser games I built.
-                </Text>
-              </Box>
-            </HStack>
-            <HStack gap={2} flexWrap="wrap">
-              <Button asChild borderRadius="full">
+                Side quests
+              </Text>
+              <Text
+                fontFamily="heading"
+                fontWeight="semibold"
+                fontSize={{ base: '3xl', md: '4xl' }}
+                lineHeight="1.05"
+                letterSpacing="-0.02em"
+              >
+                Need a break, traveller?
+              </Text>
+              <Text mt={2} opacity={0.9} maxW="42ch">
+                Rest at the tavern and play a few small browser games I built.
+              </Text>
+            </Box>
+            <Flex gap={3} flexWrap="wrap">
+              <Button asChild borderRadius="full" size="lg">
                 <NextLink href="/games" scroll={false}>
                   Play games <IoArrowForward />
                 </NextLink>
               </Button>
-              <Button asChild variant="ghost" borderRadius="full">
+              <Button asChild variant="outline" borderRadius="full" size="lg">
                 <NextLink href="/works" scroll={false}>
                   See projects
                 </NextLink>
               </Button>
-            </HStack>
+            </Flex>
           </Flex>
         </Card>
       </Section>

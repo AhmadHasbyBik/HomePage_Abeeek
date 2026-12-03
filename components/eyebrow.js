@@ -1,13 +1,14 @@
 import { Text } from '@chakra-ui/react'
 
-// Small mono label shown above titles: "01 / Experience"
+// Small italic serif label shown above titles: "Chapter I · The Chronicle"
 const Eyebrow = props => (
   <Text
-    fontFamily="mono"
-    fontSize="xs"
-    letterSpacing="0.08em"
-    textTransform="uppercase"
+    fontFamily="heading"
+    fontStyle="italic"
+    fontSize="md"
+    fontWeight="medium"
     color="brand.fg"
+    css={{ fontVariationSettings: "'SOFT' 100, 'WONK' 1" }}
     {...props}
   />
 )

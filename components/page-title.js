@@ -17,12 +17,13 @@ const PageTitle = ({ parentHref, parentLabel, children }) => (
         <IoArrowBack /> {parentLabel}
       </NextLink>
     </Link>
-    <Eyebrow mt={4}>Game</Eyebrow>
+    <Eyebrow mt={4}>A side quest</Eyebrow>
     <Heading
       as="h1"
       fontFamily="heading"
-      fontWeight="bold"
-      fontSize={{ base: '3xl', md: '4xl' }}
+      fontWeight="semibold"
+      fontSize={{ base: '4xl', md: '5xl' }}
+      lineHeight="1"
       letterSpacing="-0.04em"
     >
       {children}

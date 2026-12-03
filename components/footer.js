@@ -10,24 +10,31 @@ const social = [
 const Footer = () => (
   <Box
     as="footer"
-    mt={16}
+    mt={20}
     pt={6}
-    borderTopWidth="1px"
-    borderColor="border.card"
+    borderTopWidth="2px"
+    borderTopStyle="dashed"
+    borderColor="border.ink"
   >
     <Flex
       direction={{ base: 'column', sm: 'row' }}
       justify="space-between"
       align="center"
       gap={3}
+      textAlign="center"
     >
       <Text fontSize="sm" color="fg.soft">
         &copy; {new Date().getFullYear()} Ahmad Hasby Bik
       </Text>
-      <Text fontFamily="mono" fontSize="xs" color="fg.soft">
-        Built with Next.js · Three.js · lots of 🐱
+      <Text
+        fontFamily="heading"
+        fontStyle="italic"
+        fontSize="md"
+        color="fg.soft"
+      >
+        Forged with Next.js &amp; Three.js in Gresik ⚔︎
       </Text>
-      <Flex gap={3}>
+      <Flex gap={2}>
         {social.map(({ href, label, icon: SocialIcon }) => (
           <Link
             key={label}
@@ -35,10 +42,17 @@ const Footer = () => (
             target="_blank"
             rel="noopener noreferrer"
             aria-label={label}
-            color="fg.soft"
-            _hover={{ color: 'brand.fg' }}
+            display="grid"
+            placeItems="center"
+            boxSize={9}
+            borderRadius="full"
+            borderWidth="2px"
+            borderColor="border.ink"
+            color="fg.page"
+            transition="background 0.2s"
+            _hover={{ bg: 'brand.solid', color: 'brand.contrast' }}
           >
-            <SocialIcon size={20} />
+            <SocialIcon size={18} />
           </Link>
         ))}
       </Flex>

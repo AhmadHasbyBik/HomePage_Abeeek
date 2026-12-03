@@ -3,7 +3,12 @@
 import { motion } from 'motion/react'
 
 // Fades its content in once it scrolls into view
-const Section = ({ children, delay = 0, as = 'section', mb = '3.5rem' }) => {
+const Section = ({
+  children,
+  delay = 0,
+  as = 'section',
+  mb = 'clamp(3.5rem, 8vw, 5rem)'
+}) => {
   const Tag = motion[as] ?? motion.section
   return (
     <Tag

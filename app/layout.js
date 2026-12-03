@@ -1,4 +1,4 @@
-import { Bricolage_Grotesque, Geist, Geist_Mono } from 'next/font/google'
+import { Fraunces, Geist, Geist_Mono } from 'next/font/google'
 import { Box, Container } from '@chakra-ui/react'
 import Provider from '../components/ui/provider'
 import Background from '../components/background'
@@ -7,8 +7,10 @@ import Footer from '../components/footer'
 import { profile } from '../lib/profile'
 import './globals.css'
 
-const display = Bricolage_Grotesque({
+const display = Fraunces({
   subsets: ['latin'],
+  style: ['normal', 'italic'],
+  axes: ['SOFT', 'WONK', 'opsz'],
   display: 'swap',
   variable: '--font-display'
 })
@@ -25,23 +27,32 @@ const mono = Geist_Mono({
 
 const description = `${profile.name} - ${profile.role}. ${profile.tagline}.`
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : 'http://localhost:3000'
+
 export const metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${profile.nickname} - ${profile.name}`,
     template: `%s - ${profile.name}`
   },
   description,
   authors: [{ name: profile.name }],
-  icons: { icon: '/abeeek.png', apple: '/abeeek.png' },
+  icons: {
+    icon: [{ url: '/favicon-circle.png', type: 'image/png', sizes: '256x256' }],
+    apple: '/knight-cat-icon.png'
+  },
   openGraph: {
     title: `${profile.nickname} - ${profile.name}`,
     description,
     siteName: profile.nickname,
     type: 'website',
-    images: ['/abeeek.png']
+    images: [{ url: '/knight-cat.jpg', width: 640, height: 640 }]
   },
   twitter: {
     card: 'summary',
+    images: ['/knight-cat.jpg'],
     title: `${profile.nickname} - ${profile.name}`,
     description
   }
@@ -51,8 +62,8 @@ export const viewport = {
   width: 'device-width',
   initialScale: 1,
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#fbf8f9' },
-    { media: '(prefers-color-scheme: dark)', color: '#0d0b0e' }
+    { media: '(prefers-color-scheme: light)', color: '#fff7f4' },
+    { media: '(prefers-color-scheme: dark)', color: '#150e16' }
   ]
 }
 

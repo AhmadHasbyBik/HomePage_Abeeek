@@ -14,14 +14,16 @@ export default function GameStats({ stats }: { stats: Stat[] }) {
           py={2}
           px={1}
           borderRadius="xl"
-          borderWidth="1px"
-          borderColor={stat.highlight ? 'brand.border' : 'border.card'}
-          bg={stat.highlight ? 'brand.subtle' : 'bg.card'}
+          borderWidth="2px"
+          borderColor="border.ink"
+          bg={stat.highlight ? 'brand.solid' : 'bg.card'}
+          color={stat.highlight ? 'brand.contrast' : undefined}
           transition="all 0.2s"
         >
           <Text
             fontSize="xs"
-            color="fg.soft"
+            fontWeight="semibold"
+            opacity={0.75}
             textTransform="uppercase"
             letterSpacing="wider"
           >

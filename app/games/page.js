@@ -10,20 +10,20 @@ export default function Games() {
   return (
     <>
       <Section mb="0">
-        <PageHeader eyebrow="Arcade" title="Games">
+        <PageHeader eyebrow="Side quests" title="Games">
           Small browser games built with React. Play with a keyboard or on a
           touch screen.
         </PageHeader>
       </Section>
 
-      <SimpleGrid columns={{ base: 1, md: 2 }} gap={4}>
+      <SimpleGrid columns={{ base: 1, md: 2 }} gap={6}>
         {games.map((game, i) => (
           <Section key={game.id} delay={i * 0.08} mb="0">
             <GridItem
               href={`/games/${game.id}`}
               title={game.title}
               thumbnail={game.thumbnail}
-              label={`0${i + 1}`}
+              label={`Quest ${['I', 'II', 'III', 'IV', 'V'][i] ?? i + 1}`}
             >
               {game.description}
             </GridItem>

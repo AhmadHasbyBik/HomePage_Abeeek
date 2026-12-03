@@ -30,7 +30,7 @@ function findWinner(cells: Cell[]): { mark: Mark; line: number[] } | null {
 
 const MARK_COLOR: Record<Mark, { base: string; _dark: string }> = {
   X: { base: 'brand.600', _dark: 'brand.400' },
-  O: { base: 'purple.600', _dark: 'purple.300' }
+  O: { base: 'emerald', _dark: '#5fd1a8' }
 }
 
 export default function Board() {
@@ -120,19 +120,30 @@ export default function Board() {
               aspectRatio={1}
               borderRadius="2xl"
               borderWidth="2px"
-              borderColor={isWinning ? 'brand.border' : 'border.card'}
-              bg={isWinning ? 'brand.subtle' : 'bg.card'}
-              boxShadow="sm"
+              borderColor="border.ink"
+              bg={isWinning ? 'brand.solid' : 'bg.card'}
+              boxShadow="chip"
               fontFamily="heading"
-              fontWeight="bold"
+              fontWeight="semibold"
+              fontStyle="italic"
               fontSize={{ base: '4xl', sm: '5xl' }}
               lineHeight="1"
-              color={cell ? MARK_COLOR[cell] : undefined}
+              color={
+                isWinning
+                  ? 'brand.contrast'
+                  : cell
+                    ? MARK_COLOR[cell]
+                    : undefined
+              }
               cursor={finished || cell ? 'default' : 'pointer'}
               transition="all 0.15s"
               _hover={
                 !finished && !cell
-                  ? { bg: 'brand.subtle', transform: 'scale(1.03)' }
+                  ? {
+                      bg: 'brand.subtle',
+                      transform: 'translate(-1px, -1px)',
+                      boxShadow: 'card'
+                    }
                   : undefined
               }
               _focusVisible={{

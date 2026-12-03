@@ -8,12 +8,12 @@ export const GridItem = ({ children, href, title, thumbnail, label }) => (
     as="article"
     h="full"
     bg="bg.card"
-    borderWidth="1px"
-    borderColor="border.card"
-    borderRadius="3xl"
+    borderWidth="2px"
+    borderColor="border.ink"
+    borderRadius="20px"
     overflow="hidden"
-    backdropFilter="blur(14px)"
-    transition="transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s"
+    boxShadow="card"
+    transition="transform 0.2s ease, box-shadow 0.2s ease"
     css={{
       '& .thumb img': { transition: 'transform 0.5s ease' },
       '&:hover .thumb img': { transform: 'scale(1.05)' },
@@ -21,9 +21,8 @@ export const GridItem = ({ children, href, title, thumbnail, label }) => (
       '&:hover .go': { transform: 'translateX(4px)' }
     }}
     _hover={{
-      transform: 'translateY(-4px)',
-      borderColor: 'brand.border',
-      boxShadow: '0 18px 50px -24px rgba(224,106,125,0.55)'
+      transform: 'translate(-3px, -3px)',
+      boxShadow: 'cardHover'
     }}
   >
     <Box
@@ -31,6 +30,8 @@ export const GridItem = ({ children, href, title, thumbnail, label }) => (
       overflow="hidden"
       aspectRatio={16 / 10}
       bg="brand.subtle"
+      borderBottomWidth="2px"
+      borderColor="border.ink"
     >
       <Image
         src={thumbnail}
@@ -43,17 +44,24 @@ export const GridItem = ({ children, href, title, thumbnail, label }) => (
     <Flex p={5} align="flex-end" justify="space-between" gap={4}>
       <Box>
         {label && (
-          <Text fontFamily="mono" fontSize="xs" color="brand.fg" mb={1}>
+          <Text
+            fontFamily="heading"
+            fontStyle="italic"
+            fontSize="sm"
+            color="brand.fg"
+            mb={0.5}
+          >
             {label}
           </Text>
         )}
         <LinkOverlay asChild>
           <NextLink href={href} scroll={false}>
             <Text
-              fontSize="xl"
+              fontSize="2xl"
               fontFamily="heading"
-              fontWeight="bold"
+              fontWeight="semibold"
               letterSpacing="-0.02em"
+              lineHeight="1.15"
             >
               {title}
             </Text>
@@ -69,6 +77,8 @@ export const GridItem = ({ children, href, title, thumbnail, label }) => (
         placeItems="center"
         boxSize={10}
         borderRadius="full"
+        borderWidth="2px"
+        borderColor="border.ink"
         bg="brand.solid"
         color="brand.contrast"
         flexShrink={0}

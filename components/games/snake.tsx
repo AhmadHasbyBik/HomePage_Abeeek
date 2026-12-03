@@ -89,7 +89,7 @@ function draw(canvas: HTMLCanvasElement, game: Game) {
   ctx.clearRect(0, 0, WIDTH, HEIGHT)
 
   // Checkerboard
-  ctx.fillStyle = 'rgba(224, 106, 125, 0.07)'
+  ctx.fillStyle = 'rgba(224, 99, 134, 0.08)'
   for (let y = 0; y < ROWS; y++) {
     for (let x = y % 2; x < COLS; x += 2) {
       ctx.fillRect(x * CELL, y * CELL, CELL, CELL)
@@ -111,11 +111,11 @@ function draw(canvas: HTMLCanvasElement, game: Game) {
   if (apple.x >= 0) {
     const ax = apple.x * CELL + CELL / 2
     const ay = apple.y * CELL + CELL / 2
-    ctx.fillStyle = '#ef4444'
+    ctx.fillStyle = '#d23b4a'
     ctx.beginPath()
     ctx.arc(ax, ay + 1, CELL / 2 - 3, 0, Math.PI * 2)
     ctx.fill()
-    ctx.fillStyle = '#22c55e'
+    ctx.fillStyle = '#2f9e7a'
     ctx.beginPath()
     ctx.ellipse(ax + 3, ay - 6, 4, 2, -0.6, 0, Math.PI * 2)
     ctx.fill()
@@ -123,12 +123,12 @@ function draw(canvas: HTMLCanvasElement, game: Game) {
 
   // Body (alternating pinks), then the head on top
   game.snake.slice(1).forEach((p, i) => {
-    ctx.fillStyle = i % 2 === 0 ? '#ec8f9d' : '#f5b8c0'
+    ctx.fillStyle = i % 2 === 0 ? '#ee86a0' : '#f5a8bc'
     cell(p, 1.5, 5)
   })
 
   const head = game.snake[0]
-  ctx.fillStyle = '#e06a7d'
+  ctx.fillStyle = '#e06386'
   cell(head, 0.5, 6)
 
   // Eyes looking in the moving direction
@@ -142,7 +142,7 @@ function draw(canvas: HTMLCanvasElement, game: Game) {
     ctx.beginPath()
     ctx.arc(x, y, 2.6, 0, Math.PI * 2)
     ctx.fill()
-    ctx.fillStyle = '#40151f'
+    ctx.fillStyle = '#1f1720'
     ctx.beginPath()
     ctx.arc(x + dx, y + dy, 1.3, 0, Math.PI * 2)
     ctx.fill()
@@ -339,9 +339,9 @@ export default function SnakeGame() {
         borderRadius="2xl"
         overflow="hidden"
         borderWidth="2px"
-        borderColor="brand.muted"
+        borderColor="border.ink"
         bg="bg.card"
-        boxShadow="md"
+        boxShadow="card"
         css={{ touchAction: 'none' }}
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
@@ -385,7 +385,15 @@ export default function SnakeGame() {
             )}
 
             {(status === 'over' || status === 'paused') && (
-              <Box bg="bg.page" borderRadius="xl" px={5} py={3} boxShadow="lg">
+              <Box
+                bg="bg.card"
+                borderRadius="xl"
+                borderWidth="2px"
+                borderColor="border.ink"
+                px={5}
+                py={3}
+                boxShadow="card"
+              >
                 <Text fontFamily="heading" fontWeight="bold" fontSize="xl">
                   {status === 'over' ? 'Game over' : 'Paused'}
                 </Text>

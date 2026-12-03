@@ -1,25 +1,20 @@
 import { Box } from '@chakra-ui/react'
 
-// Bento tile used across the site
+// Storybook panel: solid paper, ink outline and a hard offset shadow
 const Card = ({ interactive, ...props }) => (
   <Box
     position="relative"
     minW={0}
     bg="bg.card"
-    borderWidth="1px"
-    borderColor="border.card"
-    borderRadius="3xl"
-    backdropFilter="blur(14px)"
+    borderWidth="2px"
+    borderColor="border.ink"
+    borderRadius="20px"
     p={{ base: 5, md: 6 }}
-    boxShadow="0 1px 0 rgba(255,255,255,0.06) inset, 0 12px 40px -24px rgba(29,23,32,0.35)"
-    transition="border-color 0.25s, transform 0.25s, box-shadow 0.25s"
+    boxShadow="card"
+    transition="transform 0.2s ease, box-shadow 0.2s ease"
     _hover={
       interactive
-        ? {
-            borderColor: 'brand.border',
-            transform: 'translateY(-3px)',
-            boxShadow: '0 18px 50px -24px rgba(224,106,125,0.55)'
-          }
+        ? { transform: 'translate(-3px, -3px)', boxShadow: 'cardHover' }
         : undefined
     }
     {...props}
