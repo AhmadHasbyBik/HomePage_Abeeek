@@ -1,44 +1,41 @@
-import Link from 'next/link'
-import { Text, useColorModeValue } from '@chakra-ui/react'
-import FootprintIcon from './icons/footprint'
-import styled from '@emotion/styled'
+import NextLink from 'next/link'
+import Image from 'next/image'
+import { Box, Text } from '@chakra-ui/react'
+import catIcon from '../public/abeeek.png'
 
-const LogoBox = styled.span`
-  font-weight: bold;
-  font-size: 18px;
-  display: inline-flex;
-  align-items: center;
-  height: 30px;
-  line-height: 20px;
-  padding: 10px;
-
-  > svg {
-    transition: 200ms ease;
-  }
-
-  &:hover > svg {
-    transform: rotate(20deg);
-  }
-`
-
-const Logo = () => {
-  return (
-    (<Link href="/" scroll={false}>
-
-      <LogoBox>
-        <FootprintIcon />
-        <Text
-          color={useColorModeValue('gray.800', 'whiteAlpha.900')}
-          fontFamily='M PLUS Rounded 1c", sans-serif'
-          fontWeight="bold"
-          ml={3}
-        >
-          Abeeek
-        </Text>
-      </LogoBox>
-
-    </Link>)
-  );
-}
+const Logo = () => (
+  <NextLink href="/" scroll={false} aria-label="Abeeek, home">
+    <Box
+      as="span"
+      display="inline-flex"
+      alignItems="center"
+      gap={2}
+      h="40px"
+      pr={1}
+      css={{
+        '& img': { transition: 'transform 300ms ease' },
+        '&:hover img': { transform: 'rotate(-12deg) scale(1.08)' }
+      }}
+    >
+      <Image
+        src={catIcon}
+        alt=""
+        width={32}
+        height={32}
+        priority
+        style={{ borderRadius: '9999px' }}
+      />
+      <Text
+        as="span"
+        fontFamily="heading"
+        fontWeight="bold"
+        fontSize="lg"
+        letterSpacing="-0.02em"
+      >
+        Abeeek
+      </Text>
+    </Box>
+  </NextLink>
+)
 
 export default Logo

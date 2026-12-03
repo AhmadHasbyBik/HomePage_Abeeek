@@ -1,9 +1,7 @@
-import styled from '@emotion/styled'
+import { Text } from '@chakra-ui/react'
 
-const Paragraph = styled.p`
-  text-align: justify;
-  text-indent: 1em;
-  hyphens: auto;
-`
+const Paragraph = props => (
+  <Text lineHeight="1.75" textWrap="pretty" {...props} />
+)
 
 export default Paragraph

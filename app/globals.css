@@ -1,0 +1,363 @@
+/* ---------- Background party lights ---------- */
+.bg-decor {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.bg-blob {
+  position: absolute;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: blob-float 26s ease-in-out infinite alternate;
+}
+
+.bg-blob-1 {
+  background: #f5b8c0;
+  top: -16vmax;
+  left: -12vmax;
+}
+
+.bg-blob-2 {
+  background: #b8a4f5;
+  top: 8vmax;
+  right: -18vmax;
+  animation-delay: -9s;
+}
+
+.bg-blob-3 {
+  background: #8fe3e0;
+  bottom: -22vmax;
+  left: 18vmax;
+  opacity: 0.22;
+  animation-delay: -17s;
+}
+
+.dark .bg-blob {
+  opacity: 0.16;
+}
+
+.dark .bg-blob-3 {
+  opacity: 0.1;
+}
+
+.bg-dots {
+  position: absolute;
+  inset: 0;
+  color: rgba(29, 23, 32, 0.09);
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(
+    ellipse 80% 60% at 50% 0%,
+    #000 30%,
+    transparent 80%
+  );
+}
+
+.dark .bg-dots {
+  color: rgba(255, 255, 255, 0.07);
+}
+
+@keyframes blob-float {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(6vmax, 4vmax) scale(1.08);
+  }
+  100% {
+    transform: translate(-4vmax, 8vmax) scale(0.95);
+  }
+}
+
+/* ---------- Disco accents ---------- */
+.disco-text {
+  background: linear-gradient(100deg, #e06a7d, #b8a4f5 50%, #5ec8c4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .disco-text {
+  background-image: linear-gradient(100deg, #f5b8c0, #b8a4f5 50%, #8fe3e0);
+}
+
+.disco-border {
+  border-color: transparent !important;
+  background:
+    linear-gradient(var(--chakra-colors-bg-page), var(--chakra-colors-bg-page))
+      padding-box,
+    linear-gradient(110deg, #f5b8c0, #b8a4f5, #8fe3e0, #f5b8c0) border-box !important;
+  background-size:
+    100% 100%,
+    300% 100% !important;
+  animation: disco-border 8s linear infinite;
+}
+
+@keyframes disco-border {
+  to {
+    background-position:
+      0 0,
+      300% 0;
+  }
+}
+
+/* Soft spotlight behind the 3D cat */
+.cat-stage {
+  background:
+    radial-gradient(
+      circle at 50% 58%,
+      rgba(245, 184, 192, 0.45),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 25% 20%,
+      rgba(184, 164, 245, 0.25),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 30%,
+      rgba(143, 227, 224, 0.2),
+      transparent 45%
+    );
+}
+
+.dark .cat-stage {
+  background:
+    radial-gradient(
+      circle at 50% 58%,
+      rgba(245, 184, 192, 0.18),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 25% 20%,
+      rgba(184, 164, 245, 0.14),
+      transparent 45%
+    ),
+    radial-gradient(
+      circle at 80% 30%,
+      rgba(143, 227, 224, 0.1),
+      transparent 45%
+    );
+}
+
+.cat-loader {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: conic-gradient(#f5b8c0, #b8a4f5, #8fe3e0, #f5b8c0);
+  mask: radial-gradient(circle, transparent 55%, #000 56%);
+  animation: spin 1s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Skill marquee ---------- */
+.marquee {
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 50s linear infinite;
+}
+
+.marquee-reverse {
+  animation-direction: reverse;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Experience rows ---------- */
+.xp-row > summary {
+  list-style: none;
+}
+
+.xp-row > summary::-webkit-details-marker {
+  display: none;
+}
+
+.xp-row .xp-icon {
+  transition:
+    transform 0.25s ease,
+    background 0.25s;
+}
+
+.xp-row[open] .xp-icon {
+  transform: rotate(45deg);
+  background: var(--chakra-colors-brand-subtle);
+}
+
+.xp-row > summary:focus-visible {
+  outline: 2px solid var(--chakra-colors-brand-focus-ring);
+  outline-offset: -2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-blob,
+  .marquee-track,
+  .disco-border {
+    animation: none;
+  }
+  .marquee-track {
+    flex-wrap: wrap;
+  }
+}
+
+/* Matching Objects */
+.memory-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(6px, 2vw, 12px);
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  perspective: 800px;
+}
+
+.memory-card {
+  aspect-ratio: 1;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.memory-card:focus-visible {
+  outline: 2px solid var(--chakra-colors-brand-focus-ring);
+  outline-offset: 3px;
+  border-radius: 16px;
+}
+
+.memory-card-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease;
+}
+
+.memory-card.is-open .memory-card-inner {
+  transform: rotateY(180deg);
+}
+
+.memory-card.is-open {
+  cursor: default;
+}
+
+.memory-card-back,
+.memory-card-front {
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.memory-card-back {
+  background:
+    radial-gradient(
+      circle at 30% 30%,
+      rgba(255, 255, 255, 0.45),
+      transparent 55%
+    ),
+    linear-gradient(
+      135deg,
+      var(--chakra-colors-brand-300),
+      var(--chakra-colors-brand-500)
+    );
+  box-shadow: 0 4px 0 var(--chakra-colors-brand-600);
+}
+
+.memory-card-back::after {
+  content: '?';
+  font-family: var(--font-mplus), sans-serif;
+  font-weight: 700;
+  font-size: clamp(20px, 6vw, 30px);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.memory-card:not(.is-open):hover .memory-card-back {
+  filter: brightness(1.05);
+}
+
+.memory-card-front {
+  transform: rotateY(180deg);
+  background: var(--chakra-colors-bg-card);
+  border: 2px solid var(--chakra-colors-border-card);
+  font-size: clamp(26px, 8vw, 40px);
+}
+
+.memory-card.is-matched .memory-card-front {
+  background: var(--chakra-colors-brand-subtle);
+  border-color: var(--chakra-colors-brand-border);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .memory-card-inner {
+    transition: none;
+  }
+}
+
+/* Snake: show the on-screen pad on small screens and touch devices */
+.snake-dpad {
+  display: none;
+  grid-template-columns: repeat(3, 56px);
+  gap: 8px;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+.snake-hint-touch {
+  display: none;
+}
+
+@media (max-width: 767px), (hover: none) and (pointer: coarse) {
+  .snake-dpad {
+    display: grid;
+  }
+  .snake-hint {
+    display: none;
+  }
+  .snake-hint-touch {
+    display: block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track > :nth-child(2) {
+    display: none;
+  }
+}
