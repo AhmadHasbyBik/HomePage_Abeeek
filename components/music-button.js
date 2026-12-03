@@ -8,7 +8,15 @@ const TRACK = '/audio/got_music.mp3'
 const VOLUME = 0.4
 const FADE_MS = 600
 const MUTE_KEY = 'music-muted'
-const GESTURES = ['pointerdown', 'keydown', 'touchend']
+// every input that browsers accept as "the visitor interacted"
+const GESTURES = [
+  'pointerdown',
+  'pointerup',
+  'mousedown',
+  'click',
+  'touchend',
+  'keydown'
+]
 
 // Ramp the volume instead of starting/stopping abruptly
 const fade = (audio, frameRef, target) => {
@@ -24,9 +32,10 @@ const fade = (audio, frameRef, target) => {
   frameRef.current = requestAnimationFrame(step)
 }
 
-// Background music, on by default. Browsers block sound until the visitor
-// interacts with the page, so if autoplay is refused the music starts on the
-// first tap/click/key press anywhere. Pausing it is remembered.
+// Background music, on by default. It tries to start as soon as the page
+// loads; browsers block sound until the visitor interacts with the page, so
+// when autoplay is refused it starts on the very first tap/click/key press
+// anywhere. Pausing only lasts for the current visit.
 const MusicButton = () => {
   const audioRef = useRef(null)
   const buttonRef = useRef(null)
@@ -34,6 +43,8 @@ const MusicButton = () => {
   const stopRef = useRef(0)
   const wantRef = useRef(false)
   const [playing, setPlaying] = useState(false)
+  // true while the browser is still waiting for a first interaction
+  const [waiting, setWaiting] = useState(false)
 
   useEffect(() => {
     const audio = new Audio(TRACK)
@@ -55,11 +66,13 @@ const MusicButton = () => {
         .then(() => {
           if (!wantRef.current) return audio.pause()
           removeGestures()
+          setWaiting(false)
           setPlaying(true)
           fade(audio, frameRef, VOLUME)
         })
         .catch(() => {
           // blocked until the visitor interacts; the gesture listeners retry
+          if (wantRef.current) setWaiting(true)
         })
 
     function onGesture(event) {
@@ -68,7 +81,9 @@ const MusicButton = () => {
       if (wantRef.current) tryPlay()
     }
 
-    if (localStorage.getItem(MUTE_KEY) !== '1') {
+    // older versions remembered a pause forever; forget that
+    localStorage.removeItem(MUTE_KEY)
+    if (sessionStorage.getItem(MUTE_KEY) !== '1') {
       wantRef.current = true
       GESTURES.forEach(type => window.addEventListener(type, onGesture, true))
       tryPlay()
@@ -90,7 +105,8 @@ const MusicButton = () => {
     clearTimeout(stopRef.current)
     if (!playing) {
       wantRef.current = true
-      localStorage.removeItem(MUTE_KEY)
+      sessionStorage.removeItem(MUTE_KEY)
+      setWaiting(false)
       setPlaying(true)
       if (audio.paused) audio.volume = 0
       audio
@@ -102,7 +118,7 @@ const MusicButton = () => {
         })
     } else {
       wantRef.current = false
-      localStorage.setItem(MUTE_KEY, '1')
+      sessionStorage.setItem(MUTE_KEY, '1')
       setPlaying(false)
       fade(audio, frameRef, 0)
       // pause on a timer so it happens even if animation frames are slow
@@ -119,6 +135,7 @@ const MusicButton = () => {
       variant={playing ? 'solid' : 'outline'}
       borderRadius="full"
       onClick={toggle}
+      className={waiting && !playing ? 'music-waiting' : undefined}
     >
       {playing ? (
         <Box as="span" className="eq" aria-hidden="true">

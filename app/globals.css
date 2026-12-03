@@ -661,3 +661,27 @@
     opacity: 0;
   }
 }
+
+/* music button: pulsing ring while waiting for the first interaction */
+.music-waiting {
+  animation: music-ring 1.6s ease-out infinite;
+}
+
+@keyframes music-ring {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(224, 99, 134, 0.55),
+      2px 2px 0 var(--chakra-colors-border-ink);
+  }
+  100% {
+    box-shadow:
+      0 0 0 12px rgba(224, 99, 134, 0),
+      2px 2px 0 var(--chakra-colors-border-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .music-waiting {
+    animation: none;
+  }
+}
