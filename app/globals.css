@@ -257,6 +257,13 @@
   height: clamp(150px, 32vh, 330px);
 }
 
+.kingdom-land > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
 .hill-far {
   fill: var(--hill-far);
 }
@@ -315,19 +322,9 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cloud,
-  .kingdom-dragon,
-  .kingdom-dragon svg,
-  .royal-banner,
-  .castle-flag,
-  .dark .kingdom-stars {
-    animation: none;
-  }
-  .kingdom-dragon {
-    display: none;
-  }
-}
+/* The backdrop keeps moving even when the OS asks for reduced motion: iPhones
+   with Reduce Motion on used to hide the dragon and freeze the sky, while
+   Android showed it flying. The animations are slow and purely decorative. */
 
 /* ---------- 3D scene ---------- */
 .scene-sky {
@@ -456,19 +453,6 @@
   left: var(--rail-x);
   border-left: 2px dashed var(--chakra-colors-border-ink);
   opacity: 0.45;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ribbon-track,
-  .dark .scene-stars {
-    animation: none;
-  }
-  .ribbon-track {
-    flex-wrap: wrap;
-  }
-  .ribbon-track > :nth-child(2) {
-    display: none;
-  }
 }
 
 /* Matching Objects */
@@ -662,26 +646,125 @@
   }
 }
 
-/* music button: pulsing ring while waiting for the first interaction */
-.music-waiting {
-  animation: music-ring 1.6s ease-out infinite;
+/* bigger equalizer on the "sound on?" card */
+.eq.eq-big {
+  width: fit-content;
+  height: 30px;
+  gap: 5px;
 }
 
-@keyframes music-ring {
-  0% {
-    box-shadow:
-      0 0 0 0 rgba(224, 99, 134, 0.55),
-      2px 2px 0 var(--chakra-colors-border-ink);
+.eq.eq-big span {
+  width: 5px;
+  animation-duration: 0.8s;
+}
+
+/* ---------- Product page ---------- */
+/* full-page screenshot that scrolls itself inside a browser frame */
+.scroll-shot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  animation: page-scroll 24s ease-in-out infinite alternate;
+}
+
+.scroll-shot:hover img {
+  animation-play-state: paused;
+}
+
+@keyframes page-scroll {
+  0%,
+  6% {
+    object-position: 50% 0;
   }
+  94%,
   100% {
-    box-shadow:
-      0 0 0 12px rgba(224, 99, 134, 0),
-      2px 2px 0 var(--chakra-colors-border-ink);
+    object-position: 50% 100%;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .music-waiting {
-    animation: none;
+/* hero cards and phones bob gently, out of step with each other */
+.hero-bob {
+  animation: bob 5s ease-in-out infinite alternate;
+}
+
+.hero-bob-1 {
+  animation-delay: -1.7s;
+}
+
+.hero-bob-2 {
+  animation-delay: -3.4s;
+  animation-duration: 6s;
+}
+
+@media (min-width: 48em) {
+  .phone-rail {
+    animation: bob 6s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes bob {
+  from {
+    translate: 0 -5px;
+  }
+  to {
+    translate: 0 5px;
+  }
+}
+
+.seal-spin {
+  animation: spin 16s linear infinite;
+}
+
+/* FAQ accordion */
+.faq-entry > summary {
+  list-style: none;
+}
+
+.faq-entry > summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-entry .faq-toggle {
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.faq-entry[open] .faq-toggle {
+  transform: rotate(45deg);
+  background: var(--chakra-colors-brand-solid);
+  color: var(--chakra-colors-brand-contrast);
+}
+
+.faq-entry > summary:focus-visible {
+  outline: 2px solid var(--chakra-colors-brand-focus-ring);
+  outline-offset: -4px;
+  border-radius: 16px;
+}
+
+.faq-entry[open] > p {
+  animation: faq-open 0.3s ease;
+}
+
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* dashed thread linking the process steps on wide screens */
+@media (min-width: 48em) {
+  .process::before {
+    content: '';
+    position: absolute;
+    top: 26px;
+    left: 26px;
+    right: 26px;
+    border-top: 2px dashed var(--chakra-colors-border-ink);
+    opacity: 0.45;
   }
 }

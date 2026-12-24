@@ -12,13 +12,19 @@ import {
   Portal
 } from '@chakra-ui/react'
 import { IoLogoGithub, IoLogoLinkedin, IoMenu } from 'react-icons/io5'
-import { GiCastle, GiScrollUnfurled, GiCrossedSwords } from 'react-icons/gi'
+import {
+  GiCastle,
+  GiScrollUnfurled,
+  GiCrossedSwords,
+  GiShop
+} from 'react-icons/gi'
 import Logo from './logo'
 import MusicButton from './music-button'
 import ThemeToggleButton from './theme-toggle-button'
 import { links } from '../lib/site'
 
 const navItems = [
+  { href: '/product', label: 'Jasa Web', icon: GiShop },
   { href: '/works', label: 'Projects', icon: GiScrollUnfurled },
   { href: '/games', label: 'Games', icon: GiCrossedSwords }
 ]
