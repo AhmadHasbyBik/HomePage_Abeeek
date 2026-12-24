@@ -1,22 +1,36 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { Box, IconButton } from '@chakra-ui/react'
-import { IoMusicalNotes } from 'react-icons/io5'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import Image from 'next/image'
+import { usePathname } from 'next/navigation'
+import { AnimatePresence, motion } from 'motion/react'
+import { Box, Button, Flex, IconButton, Text } from '@chakra-ui/react'
+import { IoMusicalNotes, IoVolumeMute } from 'react-icons/io5'
+import catIcon from '../public/knight-cat-icon.png'
 
 const TRACK = '/audio/got_music.mp3'
 const VOLUME = 0.4
 const FADE_MS = 600
-const MUTE_KEY = 'music-muted'
-// every input that browsers accept as "the visitor interacted"
-const GESTURES = [
-  'pointerdown',
-  'pointerup',
-  'mousedown',
-  'click',
-  'touchend',
-  'keydown'
-]
+// set once the visitor has answered the sound prompt during this visit
+const ASKED_KEY = 'music-asked'
+
+const COPY = {
+  en: {
+    title: 'Sound on?',
+    text: 'A little royal tune can play while you explore the kingdom.',
+    yes: 'Play music',
+    no: 'Keep it quiet',
+    hint: 'You can change this any time with the music button up top.'
+  },
+  id: {
+    title: 'Nyalakan musik?',
+    text: 'Musik latar bernuansa kerajaan bisa menemani Anda menjelajah.',
+    yes: 'Nyalakan',
+    no: 'Biarkan senyap',
+    hint: 'Bisa diubah kapan saja lewat tombol musik di atas.'
+  }
+}
 
 // Ramp the volume instead of starting/stopping abruptly
 const fade = (audio, frameRef, target) => {
@@ -32,22 +46,193 @@ const fade = (audio, frameRef, target) => {
   frameRef.current = requestAnimationFrame(step)
 }
 
-// Background music, on by default. It tries to start as soon as the page
-// loads; browsers block sound until the visitor interacts with the page, so
-// when autoplay is refused it starts on the very first tap/click/key press
-// anywhere. Pausing only lasts for the current visit.
-const MusicButton = () => {
-  const audioRef = useRef(null)
-  const buttonRef = useRef(null)
-  const frameRef = useRef(0)
-  const stopRef = useRef(0)
-  const wantRef = useRef(false)
-  const [playing, setPlaying] = useState(false)
-  // true while the browser is still waiting for a first interaction
-  const [waiting, setWaiting] = useState(false)
+const Notes = () =>
+  [0, 1, 2].map(i => (
+    <motion.span
+      key={i}
+      aria-hidden="true"
+      initial={{ opacity: 0, y: 0, x: 0 }}
+      animate={{
+        opacity: [0, 1, 0],
+        y: -46,
+        x: [0, i % 2 ? 10 : -10, 0],
+        rotate: i % 2 ? 14 : -14
+      }}
+      transition={{
+        duration: 2.4,
+        delay: 0.4 + i * 0.7,
+        repeat: Infinity,
+        ease: 'easeOut'
+      }}
+      style={{
+        position: 'absolute',
+        top: 6,
+        left: `${30 + i * 22}%`,
+        color: 'var(--chakra-colors-brand-fg)',
+        fontSize: 18
+      }}
+    >
+      {i === 1 ? '♫' : '♪'}
+    </motion.span>
+  ))
+
+// Welcome card asking whether to play the background music
+const SoundPrompt = ({ lang, onYes, onNo }) => {
+  const yesRef = useRef(null)
+  const t = COPY[lang]
 
   useEffect(() => {
-    const audio = new Audio(TRACK)
+    yesRef.current?.focus({ preventScroll: true })
+    const onKey = e => e.key === 'Escape' && onNo()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onNo])
+
+  return createPortal(
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0, transition: { delay: 0.1 } }}
+      transition={{ duration: 0.3 }}
+      onClick={e => e.target === e.currentTarget && onNo()}
+      style={{
+        position: 'fixed',
+        inset: 0,
+        zIndex: 70,
+        display: 'grid',
+        placeItems: 'center',
+        padding: 16,
+        background: 'rgba(31, 23, 32, 0.45)',
+        backdropFilter: 'blur(4px)',
+        WebkitBackdropFilter: 'blur(4px)'
+      }}
+    >
+      <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sound-prompt-title"
+        lang={lang}
+        initial={{ opacity: 0, y: 40, scale: 0.85, rotate: -3 }}
+        animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
+        exit={{ opacity: 0, y: 24, scale: 0.9 }}
+        transition={{ type: 'spring', stiffness: 260, damping: 20 }}
+        style={{ width: '100%', maxWidth: 380 }}
+      >
+        <Box
+          position="relative"
+          bg="bg.card"
+          borderWidth="2px"
+          borderColor="border.ink"
+          borderRadius="24px"
+          boxShadow="cardHover"
+          px={{ base: 6, md: 7 }}
+          pt={14}
+          pb={6}
+          textAlign="center"
+        >
+          {/* the knight cat, bobbing to the beat */}
+          <Box
+            position="absolute"
+            top="-44px"
+            left="50%"
+            transform="translateX(-50%)"
+            boxSize="88px"
+          >
+            <Notes />
+            <motion.div
+              animate={{ rotate: [-6, 6, -6], y: [0, -4, 0] }}
+              transition={{
+                duration: 1.6,
+                repeat: Infinity,
+                ease: 'easeInOut'
+              }}
+              style={{ width: '100%', height: '100%' }}
+            >
+              <Box
+                w="full"
+                h="full"
+                borderRadius="full"
+                overflow="hidden"
+                borderWidth="2px"
+                borderColor="border.ink"
+                bg="brand.solid"
+                boxShadow="chip"
+              >
+                <Image
+                  src={catIcon}
+                  alt=""
+                  width={88}
+                  height={88}
+                  style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                />
+              </Box>
+            </motion.div>
+          </Box>
+
+          <Text
+            id="sound-prompt-title"
+            fontFamily="heading"
+            fontWeight="semibold"
+            fontSize="3xl"
+            letterSpacing="-0.03em"
+            lineHeight="1.1"
+          >
+            {t.title}
+          </Text>
+          <Text mt={2} color="fg.soft" lineHeight="1.6">
+            {t.text}
+          </Text>
+
+          <Flex
+            className="eq eq-big"
+            justify="center"
+            mx="auto"
+            my={5}
+            color="brand.fg"
+            aria-hidden="true"
+          >
+            {Array.from({ length: 9 }, (_, i) => (
+              <span key={i} style={{ animationDelay: `${-i * 0.17}s` }} />
+            ))}
+          </Flex>
+
+          <Flex direction="column" gap={2.5}>
+            <Button ref={yesRef} size="lg" borderRadius="full" onClick={onYes}>
+              <IoMusicalNotes /> {t.yes}
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              borderRadius="full"
+              onClick={onNo}
+            >
+              <IoVolumeMute /> {t.no}
+            </Button>
+          </Flex>
+          <Text mt={4} fontSize="xs" color="fg.soft">
+            {t.hint}
+          </Text>
+        </Box>
+      </motion.div>
+    </motion.div>,
+    document.body
+  )
+}
+
+// Background music, off until the visitor turns it on. On the first page of
+// a visit a small card asks whether to play it; the answer is kept for the
+// rest of the visit, and the navbar button toggles it at any time.
+const MusicButton = () => {
+  const pathname = usePathname() || '/'
+  const audioRef = useRef(null)
+  const frameRef = useRef(0)
+  const stopRef = useRef(0)
+  const [playing, setPlaying] = useState(false)
+  const [asking, setAsking] = useState(false)
+
+  useEffect(() => {
+    const audio = new Audio()
+    audio.preload = 'none'
     audio.loop = true
     audio.volume = 0
     audioRef.current = audio
@@ -55,42 +240,13 @@ const MusicButton = () => {
     const frames = frameRef
     const stops = stopRef
 
-    const removeGestures = () =>
-      GESTURES.forEach(type =>
-        window.removeEventListener(type, onGesture, true)
-      )
-
-    const tryPlay = () =>
-      audio
-        .play()
-        .then(() => {
-          if (!wantRef.current) return audio.pause()
-          removeGestures()
-          setWaiting(false)
-          setPlaying(true)
-          fade(audio, frameRef, VOLUME)
-        })
-        .catch(() => {
-          // blocked until the visitor interacts; the gesture listeners retry
-          if (wantRef.current) setWaiting(true)
-        })
-
-    function onGesture(event) {
-      // a click on the music button itself is handled by its own toggle
-      if (buttonRef.current?.contains(event.target)) return
-      if (wantRef.current) tryPlay()
-    }
-
-    // older versions remembered a pause forever; forget that
-    localStorage.removeItem(MUTE_KEY)
-    if (sessionStorage.getItem(MUTE_KEY) !== '1') {
-      wantRef.current = true
-      GESTURES.forEach(type => window.addEventListener(type, onGesture, true))
-      tryPlay()
+    let timer
+    if (sessionStorage.getItem(ASKED_KEY) !== '1') {
+      timer = setTimeout(() => setAsking(true), 700)
     }
 
     return () => {
-      removeGestures()
+      clearTimeout(timer)
       cancelAnimationFrame(frames.current)
       clearTimeout(stops.current)
       audio.pause()
@@ -99,55 +255,79 @@ const MusicButton = () => {
     }
   }, [])
 
-  const toggle = () => {
+  const play = useCallback(() => {
     const audio = audioRef.current
     if (!audio) return
     clearTimeout(stopRef.current)
-    if (!playing) {
-      wantRef.current = true
-      sessionStorage.removeItem(MUTE_KEY)
-      setWaiting(false)
-      setPlaying(true)
-      if (audio.paused) audio.volume = 0
-      audio
-        .play()
-        .then(() => fade(audio, frameRef, VOLUME))
-        .catch(err => {
-          console.warn('Music could not start:', err)
-          setPlaying(false)
-        })
-    } else {
-      wantRef.current = false
-      sessionStorage.setItem(MUTE_KEY, '1')
-      setPlaying(false)
-      fade(audio, frameRef, 0)
-      // pause on a timer so it happens even if animation frames are slow
-      stopRef.current = setTimeout(() => audio.pause(), FADE_MS)
-    }
-  }
+    if (!audio.src) audio.src = TRACK
+    if (audio.paused) audio.volume = 0
+    setPlaying(true)
+    // called straight from a click, so browsers (iOS included) allow sound
+    audio
+      .play()
+      .then(() => fade(audio, frameRef, VOLUME))
+      .catch(err => {
+        console.warn('Music could not start:', err)
+        setPlaying(false)
+      })
+  }, [])
+
+  const stop = useCallback(() => {
+    const audio = audioRef.current
+    if (!audio) return
+    setPlaying(false)
+    fade(audio, frameRef, 0)
+    // pause on a timer so it happens even if animation frames are slow
+    stopRef.current = setTimeout(() => audio.pause(), FADE_MS)
+  }, [])
+
+  const answer = useCallback(
+    yes => {
+      sessionStorage.setItem(ASKED_KEY, '1')
+      setAsking(false)
+      if (yes) play()
+    },
+    [play]
+  )
+  const onYes = useCallback(() => answer(true), [answer])
+  const onNo = useCallback(() => answer(false), [answer])
 
   return (
-    <IconButton
-      ref={buttonRef}
-      aria-label={playing ? 'Pause music' : 'Play music'}
-      aria-pressed={playing}
-      title={playing ? 'Pause music' : 'Play music'}
-      variant={playing ? 'solid' : 'outline'}
-      borderRadius="full"
-      onClick={toggle}
-      className={waiting && !playing ? 'music-waiting' : undefined}
-    >
-      {playing ? (
-        <Box as="span" className="eq" aria-hidden="true">
-          <span />
-          <span />
-          <span />
-          <span />
-        </Box>
-      ) : (
-        <IoMusicalNotes />
-      )}
-    </IconButton>
+    <>
+      <IconButton
+        aria-label={playing ? 'Pause music' : 'Play music'}
+        aria-pressed={playing}
+        title={playing ? 'Pause music' : 'Play music'}
+        variant={playing ? 'solid' : 'outline'}
+        borderRadius="full"
+        onClick={() => {
+          if (asking) answer(!playing)
+          else if (playing) stop()
+          else play()
+        }}
+      >
+        {playing ? (
+          <Box as="span" className="eq" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+            <span />
+          </Box>
+        ) : (
+          <IoMusicalNotes />
+        )}
+      </IconButton>
+
+      <AnimatePresence>
+        {asking && (
+          <SoundPrompt
+            lang={pathname.startsWith('/product') ? 'id' : 'en'}
+            onYes={onYes}
+            onNo={onNo}
+          />
+        )}
+      </AnimatePresence>
+    </>
   )
 }
 

@@ -387,6 +387,65 @@ export default function Home() {
         <Skills groups={skillGroups} />
       </Section>
 
+      {/* ---------- Commissions ---------- */}
+      <Section>
+        <SectionTitle chapter="IV" eyebrow="Open for commissions">
+          Websites for your business
+        </SectionTitle>
+        <Card p={0} overflow="hidden" interactive>
+          <Grid templateColumns={{ base: '1fr', md: '5fr 7fr' }}>
+            <Flex
+              direction="column"
+              justify="center"
+              p={{ base: 6, md: 8 }}
+              order={{ base: 2, md: 1 }}
+            >
+              <Text
+                fontFamily="heading"
+                fontWeight="semibold"
+                fontSize={{ base: '2xl', md: '3xl' }}
+                lineHeight="1.1"
+                letterSpacing="-0.02em"
+              >
+                Landing pages &amp; company sites, from{' '}
+                <Text as="span" fontStyle="italic" color="brand.fg">
+                  Rp699k
+                </Text>
+              </Text>
+              <Text mt={3} color="fg.soft" lineHeight="1.65">
+                Nine ready-made designs in three packages, tailored to your
+                brand, fast on phones and happy on plain cPanel hosting. Hosting
+                isn&apos;t included; we sort it out over chat.
+              </Text>
+              <Flex gap={3} mt={6} flexWrap="wrap">
+                <Button asChild borderRadius="full">
+                  <NextLink href="/product" scroll={false}>
+                    See packages <IoArrowForward />
+                  </NextLink>
+                </Button>
+              </Flex>
+            </Flex>
+            <Box
+              position="relative"
+              order={{ base: 1, md: 2 }}
+              borderLeftWidth={{ md: '2px' }}
+              borderBottomWidth={{ base: '2px', md: 0 }}
+              borderColor="border.ink"
+              bg="ink"
+              minH={{ base: '200px', md: '300px' }}
+            >
+              <Image
+                src="/images/product/all/semua-tema.webp"
+                alt="Nine website designs available as packages"
+                fill
+                sizes="(max-width: 768px) 100vw, 600px"
+                style={{ objectFit: 'cover' }}
+              />
+            </Box>
+          </Grid>
+        </Card>
+      </Section>
+
       {/* ---------- Side quests ---------- */}
       <Section mb="0">
         <Card

@@ -113,72 +113,82 @@ const Background = () => (
     <Banner side="left" />
     <Banner side="right" />
 
-    <svg
-      className="kingdom-land"
-      viewBox="0 0 1440 360"
-      preserveAspectRatio="xMidYMax slice"
-    >
-      <path
-        className="hill-far"
-        d="M0 250 C160 205 300 230 430 215 C560 200 640 178 760 190 C900 206 1000 180 1140 200 C1260 216 1360 204 1440 220 V360 H0 Z"
-      />
-      {/* distant watchtowers */}
-      <g className="castle-far">
-        <rect x="190" y="190" width="20" height="40" />
-        <polygon points="185,192 200,166 215,192" />
-        <rect x="1232" y="180" width="18" height="44" />
-        <polygon points="1227,182 1241,156 1255,182" />
-      </g>
-
-      <g transform="translate(0 40)">
-        {/* curtain wall */}
-        <rect x="520" y="230" width="400" height="90" className="castle-wall" />
-        <Battlements from={520} to={904} y={218} step={32} size={16} />
-        {/* keep */}
-        <rect
-          x="636"
-          y="140"
-          width="168"
-          height="180"
-          className="castle-wall"
-        />
-        <Battlements from={636} to={790} y={128} />
-        <Tower x={646} y={92} w={38} roofTop={44} />
-        <Tower x={756} y={92} w={38} roofTop={44} />
-        <Tower x={700} y={64} w={40} roofTop={6} flag />
-        {/* side towers */}
-        <Tower x={478} y={168} w={64} roofTop={96} flag />
-        <Tower x={898} y={168} w={64} roofTop={96} flag />
-        {/* windows + gate */}
-        {WINDOWS.map(([x, y]) => (
-          <path key={`${x}-${y}`} d={arch(x, y)} className="castle-window" />
-        ))}
+    {/* Three layers: hills behind, the castle, hills in front. The hills
+        fill the width and may be cropped at the top on wide screens; the
+        castle has its own box that always fits it whole, so its towers,
+        roofs and flags never get cut off. */}
+    <div className="kingdom-land">
+      <svg viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice">
         <path
-          d="M694 320 V276 a26 26 0 0 1 52 0 V320 Z"
-          className="castle-gate"
+          className="hill-far"
+          d="M0 250 C160 205 300 230 430 215 C560 200 640 178 760 190 C900 206 1000 180 1140 200 C1260 216 1360 204 1440 220 V360 H0 Z"
         />
-      </g>
-
-      <path
-        className="hill-near"
-        d="M0 300 C180 272 340 312 520 302 C680 292 760 330 960 306 C1140 290 1280 280 1440 296 V360 H0 Z"
-      />
-      <g className="trees">
-        {[
-          [90, 304],
-          [128, 300],
-          [380, 312],
-          [1080, 300],
-          [1318, 294],
-          [1356, 298]
-        ].map(([x, y]) => (
-          <polygon
-            key={x}
-            points={`${x - 13},${y} ${x},${y - 38} ${x + 13},${y}`}
+        {/* distant watchtowers */}
+        <g className="castle-far">
+          <rect x="190" y="190" width="20" height="40" />
+          <polygon points="185,192 200,166 215,192" />
+          <rect x="1232" y="180" width="18" height="44" />
+          <polygon points="1227,182 1241,156 1255,182" />
+        </g>
+      </svg>
+      <svg viewBox="470 0 500 360" preserveAspectRatio="xMidYMax meet">
+        <g transform="translate(0 40)">
+          {/* curtain wall */}
+          <rect
+            x="520"
+            y="230"
+            width="400"
+            height="90"
+            className="castle-wall"
           />
-        ))}
-      </g>
-    </svg>
+          <Battlements from={520} to={904} y={218} step={32} size={16} />
+          {/* keep */}
+          <rect
+            x="636"
+            y="140"
+            width="168"
+            height="180"
+            className="castle-wall"
+          />
+          <Battlements from={636} to={790} y={128} />
+          <Tower x={646} y={92} w={38} roofTop={44} />
+          <Tower x={756} y={92} w={38} roofTop={44} />
+          <Tower x={700} y={64} w={40} roofTop={6} flag />
+          {/* side towers */}
+          <Tower x={478} y={168} w={64} roofTop={96} flag />
+          <Tower x={898} y={168} w={64} roofTop={96} flag />
+          {/* windows + gate */}
+          {WINDOWS.map(([x, y]) => (
+            <path key={`${x}-${y}`} d={arch(x, y)} className="castle-window" />
+          ))}
+          <path
+            d="M694 320 V276 a26 26 0 0 1 52 0 V320 Z"
+            className="castle-gate"
+          />
+        </g>
+      </svg>
+      <svg viewBox="0 0 1440 360" preserveAspectRatio="xMidYMax slice">
+        <path
+          className="hill-near"
+          d="M0 300 C180 272 340 312 520 302 C680 292 760 330 960 306 C1140 290 1280 280 1440 296 V360 H0 Z"
+        />
+        <g className="trees">
+          {[
+            [90, 304],
+            [128, 300],
+            [380, 312],
+            [1080, 300],
+            [1318, 294],
+            [1356, 298]
+          ].map(([x, y]) => (
+            <polygon
+              key={x}
+              points={`${x - 13},${y} ${x},${y - 38} ${x + 13},${y}`}
+            />
+          ))}
+        </g>
+      </svg>
+    </div>
   </div>
 )
 
