@@ -19,6 +19,8 @@ const ThemeToggleButton = () => {
             ? t('Switch to light mode', 'Ganti ke mode terang')
             : t('Switch to dark mode', 'Ganti ke mode gelap')
         }
+        variant="ghost"
+        color="fg.page"
         borderRadius="full"
         onClick={toggleColorMode}
         overflow="hidden"

@@ -11,7 +11,7 @@ import {
   Menu,
   Portal
 } from '@chakra-ui/react'
-import { IoLogoGithub, IoLogoLinkedin, IoMenu } from 'react-icons/io5'
+import { IoMenu } from 'react-icons/io5'
 import {
   GiCastle,
   GiScrollUnfurled,
@@ -24,17 +24,11 @@ import { useLang, useT } from './lang'
 import MusicButton from './music-button'
 import ThemeToggleButton from './theme-toggle-button'
 import { localePath, stripLang } from '../lib/i18n'
-import { links } from '../lib/site'
 
 const getNavItems = t => [
   { href: '/product', label: t('Web Services', 'Jasa Web'), icon: GiShop },
   { href: '/works', label: t('Projects', 'Proyek'), icon: GiScrollUnfurled },
   { href: '/games', label: t('Games', 'Game'), icon: GiCrossedSwords }
-]
-
-const externalItems = [
-  { href: links.github, label: 'GitHub', icon: IoLogoGithub },
-  { href: links.linkedin, label: 'LinkedIn', icon: IoLogoLinkedin }
 ]
 
 const Navbar = () => {
@@ -71,7 +65,7 @@ const Navbar = () => {
         <Logo />
 
         <HStack gap={1} ml="auto" display={{ base: 'none', md: 'flex' }}>
-          {navItems.map(({ href, label, icon: ItemIcon }) => {
+          {navItems.map(({ href, label }) => {
             const active = isActive(href)
             return (
               <Link
@@ -98,30 +92,15 @@ const Navbar = () => {
                   scroll={false}
                   aria-current={active ? 'page' : undefined}
                 >
-                  <ItemIcon />
                   {label}
                 </NextLink>
               </Link>
             )
           })}
           <Box w="2px" h={5} bg="border.ink" mx={1} opacity={0.3} />
-          {externalItems.map(({ href, label, icon: ItemIcon }) => (
-            <IconButton
-              key={label}
-              asChild
-              aria-label={label}
-              variant="ghost"
-              borderRadius="full"
-              color="fg.page"
-            >
-              <a href={href} target="_blank" rel="noopener noreferrer">
-                <ItemIcon />
-              </a>
-            </IconButton>
-          ))}
         </HStack>
 
-        <HStack gap={1} ml={{ base: 'auto', md: 1 }}>
+        <HStack gap={{ base: 0.5, md: 1 }} ml={{ base: 'auto', md: 1 }}>
           <LangSwitch />
           <MusicButton />
           <ThemeToggleButton />
@@ -173,25 +152,6 @@ const Navbar = () => {
                           <ItemIcon />
                           {label}
                         </NextLink>
-                      </Menu.Item>
-                    ))}
-                    <Menu.Separator />
-                    {externalItems.map(({ href, label, icon: ItemIcon }) => (
-                      <Menu.Item
-                        key={label}
-                        value={label}
-                        asChild
-                        borderRadius="xl"
-                        py={2.5}
-                      >
-                        <a
-                          href={href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          <ItemIcon />
-                          {label}
-                        </a>
                       </Menu.Item>
                     ))}
                   </Menu.Content>
