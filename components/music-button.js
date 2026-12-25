@@ -338,7 +338,8 @@ const MusicButton = () => {
         aria-label={label(playing)}
         aria-pressed={playing}
         title={label(playing)}
-        variant={playing ? 'solid' : 'outline'}
+        variant="ghost"
+        color={playing ? 'brand.fg' : 'fg.page'}
         borderRadius="full"
         onClick={() => {
           if (asking) answer(!playing)

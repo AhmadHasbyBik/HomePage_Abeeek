@@ -22,12 +22,8 @@ const LangSwitch = () => {
     <Flex
       role="group"
       aria-label={lang === 'id' ? 'Bahasa' : 'Language'}
-      h={10}
-      p="3px"
-      gap="2px"
-      borderWidth="2px"
-      borderColor="border.ink"
-      borderRadius="full"
+      h={8}
+      gap={0.5}
       flexShrink={0}
     >
       {LANGS.map(l => {
@@ -39,14 +35,14 @@ const LangSwitch = () => {
             display={{ base: active ? 'none' : 'flex', md: 'flex' }}
             align="center"
             justify="center"
-            minW="30px"
+            minW={8}
             px={1.5}
             borderRadius="full"
             fontSize="xs"
             fontWeight="bold"
-            bg={active ? 'brand.solid' : 'transparent'}
-            color={active ? 'brand.contrast' : 'fg.page'}
-            _hover={{ bg: active ? 'brand.solid' : 'brand.subtle' }}
+            bg={active ? 'brand.subtle' : 'transparent'}
+            color={active ? 'brand.fg' : 'fg.soft'}
+            _hover={{ bg: 'brand.subtle', color: 'brand.fg' }}
           >
             <NextLink
               href={localePath(path, l)}

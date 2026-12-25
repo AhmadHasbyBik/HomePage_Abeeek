@@ -23,17 +23,8 @@ const nextConfig = {
       // The courses page was removed
       { source: '/courses', destination: '/', permanent: true },
 
-      // /product was shared in Indonesian ads, so it always opens in Indonesian
-      { source: '/product', destination: '/id/product', permanent: false },
-      // 1. the language picked with the switch, 2. the browser's language,
-      // 3. English
+      // The language picked with the switch, otherwise English
       ...toLang('id', { type: 'cookie', key: 'lang', value: 'id' }),
-      ...toLang('en', { type: 'cookie', key: 'lang', value: 'en' }),
-      ...toLang('id', {
-        type: 'header',
-        key: 'accept-language',
-        value: '(?:id|in)\\b.*'
-      }),
       ...toLang('en')
     ]
   }
