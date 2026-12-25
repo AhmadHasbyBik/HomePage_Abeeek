@@ -78,11 +78,13 @@ const Notes = () =>
 
 // Welcome card asking whether to play the background music
 const SoundPrompt = ({ lang, onYes, onNo }) => {
-  const yesRef = useRef(null)
+  const cardRef = useRef(null)
   const t = COPY[lang]
 
   useEffect(() => {
-    yesRef.current?.focus({ preventScroll: true })
+    // focus the card, not "Play music": pressing Space or Enter to scroll must
+    // not start the tune by accident
+    cardRef.current?.focus({ preventScroll: true })
     const onKey = e => e.key === 'Escape' && onNo()
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -108,6 +110,8 @@ const SoundPrompt = ({ lang, onYes, onNo }) => {
       }}
     >
       <motion.div
+        ref={cardRef}
+        tabIndex={-1}
         role="dialog"
         aria-modal="true"
         aria-labelledby="sound-prompt-title"
@@ -116,7 +120,7 @@ const SoundPrompt = ({ lang, onYes, onNo }) => {
         animate={{ opacity: 1, y: 0, scale: 1, rotate: 0 }}
         exit={{ opacity: 0, y: 24, scale: 0.9 }}
         transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-        style={{ width: '100%', maxWidth: 380 }}
+        style={{ width: '100%', maxWidth: 380, outline: 'none' }}
       >
         <Box
           position="relative"
@@ -197,7 +201,7 @@ const SoundPrompt = ({ lang, onYes, onNo }) => {
           </Flex>
 
           <Flex direction="column" gap={2.5}>
-            <Button ref={yesRef} size="lg" borderRadius="full" onClick={onYes}>
+            <Button size="lg" borderRadius="full" onClick={onYes}>
               <IoMusicalNotes /> {t.yes}
             </Button>
             <Button
@@ -221,7 +225,30 @@ const SoundPrompt = ({ lang, onYes, onNo }) => {
 
 // The player outlives the button: switching language rebuilds the navbar, and
 // the tune should carry on through it
-const player = { audio: null, frame: { current: 0 }, stopTimer: 0 }
+const player = {
+  audio: null,
+  frame: { current: 0 },
+  stopTimer: 0,
+  // true only between the visitor turning the music on and it stopping
+  wanted: false,
+  // where to pick the tune up again
+  position: 0
+}
+
+// Unload the track once it stops. A merely paused one stays in the system's
+// "now playing" slot, where a phone, headset or media key can resume it later
+// without anyone touching the site.
+const release = () => {
+  const { audio } = player
+  clearTimeout(player.stopTimer)
+  cancelAnimationFrame(player.frame.current)
+  player.wanted = false
+  if (!audio.getAttribute('src')) return
+  player.position = audio.currentTime
+  audio.pause()
+  audio.removeAttribute('src')
+  audio.load()
+}
 
 const getAudio = () => {
   if (!player.audio) {
@@ -229,6 +256,9 @@ const getAudio = () => {
     audio.preload = 'none'
     audio.loop = true
     audio.volume = 0
+    // paused from outside (a call, the lock screen, unplugged headphones):
+    // stay off until the visitor presses the button again
+    audio.addEventListener('pause', () => audio.paused && release())
     player.audio = audio
   }
   return player.audio
@@ -242,9 +272,7 @@ const MusicButton = () => {
   const t = useT()
   const label = playing =>
     playing ? t('Pause music', 'Jeda musik') : t('Play music', 'Putar musik')
-  const [playing, setPlaying] = useState(
-    () => player.audio !== null && !player.audio.paused
-  )
+  const [playing, setPlaying] = useState(() => player.wanted)
   const [asking, setAsking] = useState(false)
 
   useEffect(() => {
@@ -253,28 +281,44 @@ const MusicButton = () => {
     return () => clearTimeout(timer)
   }, [])
 
+  // Keep the icon right when something outside the site stops the music
+  useEffect(() => {
+    const audio = getAudio()
+    const onPause = () => setPlaying(player.wanted)
+    audio.addEventListener('pause', onPause)
+    return () => audio.removeEventListener('pause', onPause)
+  }, [])
+
   const play = useCallback(() => {
     const audio = getAudio()
     clearTimeout(player.stopTimer)
-    if (!audio.src) audio.src = TRACK
+    if (!audio.getAttribute('src')) {
+      audio.src = TRACK
+      audio.currentTime = player.position
+    }
     if (audio.paused) audio.volume = 0
+    player.wanted = true
     setPlaying(true)
     // called straight from a click, so browsers (iOS included) allow sound
     audio
       .play()
-      .then(() => fade(audio, player.frame, VOLUME))
+      .then(() => player.wanted && fade(audio, player.frame, VOLUME))
       .catch(err => {
+        // turned off again before it had loaded
+        if (err.name === 'AbortError') return
         console.warn('Music could not start:', err)
+        release()
         setPlaying(false)
       })
   }, [])
 
   const stop = useCallback(() => {
-    const audio = getAudio()
+    player.wanted = false
     setPlaying(false)
-    fade(audio, player.frame, 0)
-    // pause on a timer so it happens even if animation frames are slow
-    player.stopTimer = setTimeout(() => audio.pause(), FADE_MS)
+    fade(getAudio(), player.frame, 0)
+    // stop on a timer so it happens even if animation frames are slow
+    clearTimeout(player.stopTimer)
+    player.stopTimer = setTimeout(release, FADE_MS)
   }, [])
 
   const answer = useCallback(
