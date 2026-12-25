@@ -620,12 +620,8 @@
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .eq span {
-    animation: none;
-    transform: scaleY(0.7);
-  }
-}
+/* Keeps moving under Reduce Motion too (common on iPhones): the bars are tiny
+   and are what shows that the music is on. */
 
 /* ---------- Goblin Smash score pop ---------- */
 .pop-score {
