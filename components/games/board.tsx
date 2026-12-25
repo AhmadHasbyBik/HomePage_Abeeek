@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Box, Button, Grid, Text, chakra } from '@chakra-ui/react'
 import { IoRefresh } from 'react-icons/io5'
+import { useT } from '../lang'
 import GameStats from './game-stats'
 
 type Mark = 'X' | 'O'
@@ -34,6 +35,7 @@ const MARK_COLOR: Record<Mark, { base: string; _dark: string }> = {
 }
 
 export default function Board() {
+  const t = useT()
   const [cells, setCells] = useState<Cell[]>(() => Array(9).fill(null))
   const [round, setRound] = useState(0)
   // The starting player alternates every round (X starts the first one)
@@ -73,9 +75,13 @@ export default function Board() {
     setScore({ X: 0, O: 0, draw: 0 })
   }
 
-  let message = `Player ${current}'s turn`
-  if (winner) message = `Player ${winner.mark} wins! 🎉`
-  else if (isDraw) message = "It's a draw!"
+  let message = t(`Player ${current}'s turn`, `Giliran pemain ${current}`)
+  if (winner)
+    message = t(
+      `Player ${winner.mark} wins! 🎉`,
+      `Pemain ${winner.mark} menang! 🎉`
+    )
+  else if (isDraw) message = t("It's a draw!", 'Hasilnya seri!')
 
   return (
     <Box>
@@ -86,7 +92,7 @@ export default function Board() {
             value: score.X,
             highlight: !finished && current === 'X'
           },
-          { label: 'Draw', value: score.draw },
+          { label: t('Draw', 'Seri'), value: score.draw },
           {
             label: 'O',
             value: score.O,
@@ -112,9 +118,7 @@ export default function Board() {
             <chakra.button
               type="button"
               key={i}
-              aria-label={
-                cell ? `Square ${i + 1}: ${cell}` : `Square ${i + 1}, empty`
-              }
+              aria-label={`${t('Square', 'Kotak')} ${i + 1}: ${cell ?? t('empty', 'kosong')}`}
               onClick={() => play(i)}
               disabled={finished || Boolean(cell)}
               aspectRatio={1}
@@ -166,10 +170,13 @@ export default function Board() {
         flexWrap="wrap"
       >
         <Button onClick={nextRound} borderRadius="full">
-          {finished ? 'Next round' : 'Restart round'} <IoRefresh />
+          {finished
+            ? t('Next round', 'Ronde berikutnya')
+            : t('Restart round', 'Ulangi ronde')}{' '}
+          <IoRefresh />
         </Button>
         <Button onClick={resetAll} variant="outline" borderRadius="full">
-          Reset score
+          {t('Reset score', 'Reset skor')}
         </Button>
       </Box>
     </Box>

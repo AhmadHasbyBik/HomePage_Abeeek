@@ -2,11 +2,7 @@ import Image from 'next/image'
 import { Box, Flex, Text } from '@chakra-ui/react'
 
 // Laptop browser window with traffic lights and an address bar
-export const BrowserFrame = ({
-  children,
-  url = 'namabisnisanda.com',
-  ...props
-}) => (
+export const BrowserFrame = ({ children, url, ...props }) => (
   <Box
     bg="bg.card"
     borderWidth="2px"

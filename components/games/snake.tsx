@@ -12,6 +12,7 @@ import {
   IoPlay
 } from 'react-icons/io5'
 import useInterval from '../../lib/use-interval'
+import { useT } from '../lang'
 import GameStats from './game-stats'
 
 type Point = { x: number; y: number }
@@ -150,6 +151,7 @@ function draw(canvas: HTMLCanvasElement, game: Game) {
 }
 
 export default function SnakeGame() {
+  const t = useT()
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const [game, setGame] = useState<Game>(idleGame)
   const gameRef = useRef<Game>(game)
@@ -325,9 +327,9 @@ export default function SnakeGame() {
     <Box>
       <GameStats
         stats={[
-          { label: 'Score', value: game.score },
+          { label: t('Score', 'Skor'), value: game.score },
           {
-            label: 'Best',
+            label: t('Best', 'Terbaik'),
             value: Math.max(highscore, game.score),
             highlight: newHighscore
           }
@@ -350,7 +352,7 @@ export default function SnakeGame() {
           ref={canvasRef}
           width={WIDTH}
           height={HEIGHT}
-          aria-label="Snake game board"
+          aria-label={t('Snake game board', 'Papan game ular')}
           style={{
             display: 'block',
             width: '100%',
@@ -395,13 +397,18 @@ export default function SnakeGame() {
                 boxShadow="card"
               >
                 <Text fontFamily="heading" fontWeight="bold" fontSize="xl">
-                  {status === 'over' ? 'Game over' : 'Paused'}
+                  {status === 'over'
+                    ? t('Game over', 'Permainan selesai')
+                    : t('Paused', 'Dijeda')}
                 </Text>
                 {status === 'over' && (
                   <Text fontSize="sm" color="fg.soft">
                     {newHighscore
-                      ? `New best: ${game.score} 🎉`
-                      : `Score: ${game.score}`}
+                      ? t(
+                          `New best: ${game.score} 🎉`,
+                          `Rekor baru: ${game.score} 🎉`
+                        )
+                      : `${t('Score', 'Skor')}: ${game.score}`}
                   </Text>
                 )}
               </Box>
@@ -409,12 +416,15 @@ export default function SnakeGame() {
 
             {(status === 'idle' || status === 'over') && (
               <Button onClick={start} borderRadius="full" size="lg">
-                <IoPlay /> {status === 'over' ? 'Play again' : 'Start game'}
+                <IoPlay />{' '}
+                {status === 'over'
+                  ? t('Play again', 'Main lagi')
+                  : t('Start game', 'Mulai main')}
               </Button>
             )}
             {status === 'paused' && (
               <Button onClick={togglePause} borderRadius="full" size="lg">
-                <IoPlay /> Resume
+                <IoPlay /> {t('Resume', 'Lanjutkan')}
               </Button>
             )}
           </Box>
@@ -429,7 +439,7 @@ export default function SnakeGame() {
             size="sm"
             borderRadius="full"
           >
-            <IoPause /> Pause
+            <IoPause /> {t('Pause', 'Jeda')}
           </Button>
         )}
       </Box>
@@ -437,11 +447,11 @@ export default function SnakeGame() {
       {/* On-screen pad: shown on small screens and touch devices */}
       <div className="snake-dpad">
         <span />
-        {pad('up', 'Up', <IoArrowUp />)}
+        {pad('up', t('Up', 'Atas'), <IoArrowUp />)}
         <span />
-        {pad('left', 'Left', <IoArrowBack />)}
-        {pad('down', 'Down', <IoArrowDown />)}
-        {pad('right', 'Right', <IoArrowForward />)}
+        {pad('left', t('Left', 'Kiri'), <IoArrowBack />)}
+        {pad('down', t('Down', 'Bawah'), <IoArrowDown />)}
+        {pad('right', t('Right', 'Kanan'), <IoArrowForward />)}
       </div>
 
       <Text
@@ -450,7 +460,10 @@ export default function SnakeGame() {
         color="fg.soft"
         textAlign="center"
       >
-        Arrow keys / W A S D to move · Space to start or pause
+        {t(
+          'Arrow keys / W A S D to move · Space to start or pause',
+          'Tombol panah / W A S D untuk bergerak · Spasi untuk mulai atau jeda'
+        )}
       </Text>
       <Text
         className="snake-hint-touch"
@@ -459,7 +472,10 @@ export default function SnakeGame() {
         textAlign="center"
         mt={3}
       >
-        Swipe on the board or use the pad
+        {t(
+          'Swipe on the board or use the pad',
+          'Geser di papan atau pakai pad'
+        )}
       </Text>
     </Box>
   )

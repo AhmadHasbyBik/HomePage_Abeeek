@@ -4,9 +4,11 @@ import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Box } from '@chakra-ui/react'
 import { IoLogoWhatsapp } from 'react-icons/io5'
+import { useT } from '../lang'
 
 // Floating WhatsApp button that slides in once the hero is scrolled past
 const WhatsAppFloat = ({ href }) => {
+  const t = useT()
   const [show, setShow] = useState(false)
 
   useEffect(() => {
@@ -23,7 +25,7 @@ const WhatsAppFloat = ({ href }) => {
           href={href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label="Chat via WhatsApp"
+          aria-label={t('Chat on WhatsApp', 'Chat via WhatsApp')}
           initial={{ opacity: 0, y: 30, scale: 0.8 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 30, scale: 0.8 }}
@@ -59,7 +61,7 @@ const WhatsAppFloat = ({ href }) => {
           >
             <IoLogoWhatsapp size={26} />
             <Box as="span" display={{ base: 'none', md: 'inline' }}>
-              Chat WhatsApp
+              {t('Chat on WhatsApp', 'Chat WhatsApp')}
             </Box>
           </Box>
         </motion.a>

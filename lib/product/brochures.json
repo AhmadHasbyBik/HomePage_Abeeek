@@ -1,0 +1,30 @@
+{
+  "id": {
+    "basic": {
+      "href": "/files/product/id/brosur-website-basic.pdf",
+      "bytes": 1913296
+    },
+    "pro": {
+      "href": "/files/product/id/brosur-website-pro.pdf",
+      "bytes": 1859498
+    },
+    "enterprise": {
+      "href": "/files/product/id/brosur-website-enterprise.pdf",
+      "bytes": 2092095
+    }
+  },
+  "en": {
+    "basic": {
+      "href": "/files/product/en/website-brochure-basic.pdf",
+      "bytes": 1904112
+    },
+    "pro": {
+      "href": "/files/product/en/website-brochure-pro.pdf",
+      "bytes": 1805592
+    },
+    "enterprise": {
+      "href": "/files/product/en/website-brochure-enterprise.pdf",
+      "bytes": 2050154
+    }
+  }
+}

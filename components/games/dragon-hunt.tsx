@@ -4,6 +4,7 @@ import { useState, type MouseEvent } from 'react'
 import { Box, Button, Grid, HStack, Text, chakra } from '@chakra-ui/react'
 import { GiDragonHead, GiFlyingFlag, GiSpade } from 'react-icons/gi'
 import { IoRefresh } from 'react-icons/io5'
+import { useT } from '../lang'
 import GameStats from './game-stats'
 import useBest from './use-best'
 import useInterval from '../../lib/use-interval'
@@ -78,6 +79,7 @@ function dig(field: Cell[], start: number): Cell[] {
 }
 
 export default function DragonHunt() {
+  const t = useT()
   const [field, setField] = useState<Cell[]>(emptyField)
   const [status, setStatus] = useState<Status>('ready')
   const [mode, setMode] = useState<'dig' | 'flag'>('dig')
@@ -132,24 +134,40 @@ export default function DragonHunt() {
     setNewBest(false)
   }
 
-  let message =
-    'Clear the meadow without waking a dragon. Numbers count dragons nearby.'
+  let message = t(
+    'Clear the meadow without waking a dragon. Numbers count dragons nearby.',
+    'Bersihkan padang rumput tanpa membangunkan naga. Angka menunjukkan jumlah naga di sekitarnya.'
+  )
   if (status === 'playing')
     message =
       mode === 'dig'
-        ? 'Dig mode · switch to flag mode to mark dragons'
-        : 'Flag mode · tap a square to mark a dragon'
+        ? t(
+            'Dig mode · switch to flag mode to mark dragons',
+            'Mode gali · ganti ke mode bendera untuk menandai naga'
+          )
+        : t(
+            'Flag mode · tap a square to mark a dragon',
+            'Mode bendera · ketuk kotak untuk menandai naga'
+          )
   if (status === 'won')
-    message = `All dragons found in ${seconds}s!${newBest ? ' New best 🏆' : ' 🎉'}`
-  if (status === 'lost') message = 'A dragon woke up! Try another hunt.'
+    message =
+      t(
+        `All dragons found in ${seconds}s!`,
+        `Semua naga ditemukan dalam ${seconds} detik!`
+      ) + (newBest ? t(' New best 🏆', ' Rekor baru 🏆') : ' 🎉')
+  if (status === 'lost')
+    message = t(
+      'A dragon woke up! Try another hunt.',
+      'Seekor naga terbangun! Coba berburu lagi.'
+    )
 
   return (
     <Box>
       <GameStats
         stats={[
-          { label: 'Dragons', value: DRAGONS - flags },
-          { label: 'Time', value: `${seconds}s` },
-          { label: 'Best', value: best ? `${best}s` : '-' }
+          { label: t('Dragons', 'Naga'), value: DRAGONS - flags },
+          { label: t('Time', 'Waktu'), value: `${seconds}s` },
+          { label: t('Best', 'Terbaik'), value: best ? `${best}s` : '-' }
         ]}
       />
 
@@ -165,7 +183,7 @@ export default function DragonHunt() {
           onClick={() => setMode('dig')}
           aria-pressed={mode === 'dig'}
         >
-          <GiSpade /> Dig
+          <GiSpade /> {t('Dig', 'Gali')}
         </Button>
         <Button
           size="sm"
@@ -174,7 +192,7 @@ export default function DragonHunt() {
           onClick={() => setMode('flag')}
           aria-pressed={mode === 'flag'}
         >
-          <GiFlyingFlag /> Flag
+          <GiFlyingFlag /> {t('Flag', 'Bendera')}
         </Button>
       </HStack>
 
@@ -194,13 +212,16 @@ export default function DragonHunt() {
               aria-label={
                 shown
                   ? cell.dragon
-                    ? 'Dragon'
+                    ? t('Dragon', 'Naga')
                     : cell.near
-                      ? `${cell.near} dragons nearby`
-                      : 'Empty'
+                      ? t(
+                          `${cell.near} dragons nearby`,
+                          `${cell.near} naga di sekitar`
+                        )
+                      : t('Empty', 'Kosong')
                   : cell.flag
-                    ? 'Flagged square'
-                    : 'Hidden square'
+                    ? t('Flagged square', 'Kotak bertanda')
+                    : t('Hidden square', 'Kotak tertutup')
               }
               onClick={() => open(i)}
               onContextMenu={e => onRightClick(e, i)}
@@ -248,7 +269,7 @@ export default function DragonHunt() {
 
       <Box display="flex" justifyContent="center" mt={5}>
         <Button onClick={reset} borderRadius="full">
-          New hunt <IoRefresh />
+          {t('New hunt', 'Berburu lagi')} <IoRefresh />
         </Button>
       </Box>
     </Box>

@@ -19,14 +19,17 @@ import {
   GiShop
 } from 'react-icons/gi'
 import Logo from './logo'
+import LangSwitch from './lang-switch'
+import { useLang, useT } from './lang'
 import MusicButton from './music-button'
 import ThemeToggleButton from './theme-toggle-button'
+import { localePath, stripLang } from '../lib/i18n'
 import { links } from '../lib/site'
 
-const navItems = [
-  { href: '/product', label: 'Jasa Web', icon: GiShop },
-  { href: '/works', label: 'Projects', icon: GiScrollUnfurled },
-  { href: '/games', label: 'Games', icon: GiCrossedSwords }
+const getNavItems = t => [
+  { href: '/product', label: t('Web Services', 'Jasa Web'), icon: GiShop },
+  { href: '/works', label: t('Projects', 'Proyek'), icon: GiScrollUnfurled },
+  { href: '/games', label: t('Games', 'Game'), icon: GiCrossedSwords }
 ]
 
 const externalItems = [
@@ -35,7 +38,10 @@ const externalItems = [
 ]
 
 const Navbar = () => {
-  const pathname = usePathname() || '/'
+  const lang = useLang()
+  const t = useT()
+  const navItems = getNavItems(t)
+  const pathname = stripLang(usePathname() || '/')
   const isActive = href => pathname === href || pathname.startsWith(`${href}/`)
 
   return (
@@ -88,7 +94,7 @@ const Navbar = () => {
                 }}
               >
                 <NextLink
-                  href={href}
+                  href={localePath(href, lang)}
                   scroll={false}
                   aria-current={active ? 'page' : undefined}
                 >
@@ -116,6 +122,7 @@ const Navbar = () => {
         </HStack>
 
         <HStack gap={1} ml={{ base: 'auto', md: 1 }}>
+          <LangSwitch />
           <MusicButton />
           <ThemeToggleButton />
 
@@ -125,7 +132,7 @@ const Navbar = () => {
                 <IconButton
                   variant="ghost"
                   borderRadius="full"
-                  aria-label="Open menu"
+                  aria-label={t('Open menu', 'Buka menu')}
                   color="fg.page"
                 >
                   <IoMenu />
@@ -143,7 +150,11 @@ const Navbar = () => {
                     boxShadow="card"
                   >
                     {[
-                      { href: '/', label: 'Home', icon: GiCastle },
+                      {
+                        href: '/',
+                        label: t('Home', 'Beranda'),
+                        icon: GiCastle
+                      },
                       ...navItems
                     ].map(({ href, label, icon: ItemIcon }) => (
                       <Menu.Item
@@ -158,7 +169,7 @@ const Navbar = () => {
                             : undefined
                         }
                       >
-                        <NextLink href={href}>
+                        <NextLink href={localePath(href, lang)}>
                           <ItemIcon />
                           {label}
                         </NextLink>
