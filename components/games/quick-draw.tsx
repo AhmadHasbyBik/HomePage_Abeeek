@@ -3,19 +3,22 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { Box, Text, chakra } from '@chakra-ui/react'
 import { GiBroadsword, GiDragonHead, GiStopwatch } from 'react-icons/gi'
+import { useT } from '../lang'
 import GameStats from './game-stats'
 import useBest from './use-best'
 
 type Phase = 'idle' | 'waiting' | 'draw' | 'result' | 'early'
 
-const rate = (ms: number) => {
-  if (ms < 200) return 'Lightning blade! ⚡'
-  if (ms < 260) return 'Royal guard reflexes 🛡️'
-  if (ms < 350) return 'Not bad, squire.'
-  return 'The dragon got a snack…'
+const rate = (ms: number): [en: string, id: string] => {
+  if (ms < 200) return ['Lightning blade! ⚡', 'Pedang kilat! ⚡']
+  if (ms < 260)
+    return ['Royal guard reflexes 🛡️', 'Refleks pengawal kerajaan 🛡️']
+  if (ms < 350) return ['Not bad, squire.', 'Lumayan, calon kesatria.']
+  return ['The dragon got a snack…', 'Naganya dapat camilan…']
 }
 
 export default function QuickDraw() {
+  const t = useT()
   const [phase, setPhase] = useState<Phase>('idle')
   const [last, setLast] = useState<number | null>(null)
   const [history, setHistory] = useState<number[]>([])
@@ -75,9 +78,12 @@ export default function QuickDraw() {
     <Box>
       <GameStats
         stats={[
-          { label: 'Last', value: last ? `${last}ms` : '-' },
-          { label: 'Avg (5)', value: average ? `${average}ms` : '-' },
-          { label: 'Best', value: best ? `${best}ms` : '-' }
+          { label: t('Last', 'Terakhir'), value: last ? `${last}ms` : '-' },
+          {
+            label: t('Avg (5)', 'Rata-rata (5)'),
+            value: average ? `${average}ms` : '-'
+          },
+          { label: t('Best', 'Terbaik'), value: best ? `${best}ms` : '-' }
         ]}
       />
 
@@ -120,8 +126,10 @@ export default function QuickDraw() {
               Quick Draw
             </Text>
             <Text maxW="32ch">
-              Tap to step into the duel. When the dragon appears, tap as fast as
-              you can. Don&apos;t draw too early!
+              {t(
+                "Tap to step into the duel. When the dragon appears, tap as fast as you can. Don't draw too early!",
+                'Ketuk untuk mulai berduel. Begitu naga muncul, ketuk secepat mungkin. Jangan mencabut pedang terlalu cepat!'
+              )}
             </Text>
           </>
         )}
@@ -129,9 +137,9 @@ export default function QuickDraw() {
           <>
             <GiStopwatch size={56} />
             <Text fontFamily="heading" fontWeight="semibold" fontSize="3xl">
-              Steady…
+              {t('Steady…', 'Tahan…')}
             </Text>
-            <Text>Wait for the dragon.</Text>
+            <Text>{t('Wait for the dragon.', 'Tunggu naganya.')}</Text>
           </>
         )}
         {phase === 'draw' && (
@@ -144,7 +152,7 @@ export default function QuickDraw() {
               fontSize="5xl"
               lineHeight="1"
             >
-              DRAW!
+              {t('DRAW!', 'SERANG!')}
             </Text>
           </>
         )}
@@ -161,20 +169,25 @@ export default function QuickDraw() {
               {last}ms
             </Text>
             <Text fontWeight="semibold">
-              {rate(last)}
-              {newBest ? ' New best 🏆' : ''}
+              {t(...rate(last))}
+              {newBest ? t(' New best 🏆', ' Rekor baru 🏆') : ''}
             </Text>
             <Text fontSize="sm" opacity={0.75}>
-              Tap to duel again
+              {t('Tap to duel again', 'Ketuk untuk berduel lagi')}
             </Text>
           </>
         )}
         {phase === 'early' && (
           <>
             <Text fontFamily="heading" fontWeight="semibold" fontSize="4xl">
-              Too soon!
+              {t('Too soon!', 'Terlalu cepat!')}
             </Text>
-            <Text>A knight waits for the dragon. Tap to try again.</Text>
+            <Text>
+              {t(
+                'A knight waits for the dragon. Tap to try again.',
+                'Kesatria menunggu naganya. Ketuk untuk mencoba lagi.'
+              )}
+            </Text>
           </>
         )}
       </chakra.button>

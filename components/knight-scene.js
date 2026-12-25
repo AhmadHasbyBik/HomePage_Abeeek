@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { Box } from '@chakra-ui/react'
+import { useT } from './lang'
 import catIcon from '../public/knight-cat-icon.png'
 
 const KnightScene = ({ interactive = true, padTop = 24, padBottom = 24 }) => {
+  const t = useT()
   const ref = useRef(null)
   const [failed, setFailed] = useState(false)
 
@@ -39,7 +41,10 @@ const KnightScene = ({ interactive = true, padTop = 24, padBottom = 24 }) => {
       inset={0}
       cursor={interactive ? 'grab' : undefined}
       _active={interactive ? { cursor: 'grabbing' } : undefined}
-      aria-label="3D tuxedo cat with a crown and a sword, guarding a floating island while a red dragon circles overhead"
+      aria-label={t(
+        '3D tuxedo cat with a crown and a sword, guarding a floating island while a red dragon circles overhead',
+        'Kucing tuxedo 3D bermahkota dan berpedang, menjaga pulau terapung sementara naga merah berputar di atasnya'
+      )}
       role="img"
     >
       {failed && (

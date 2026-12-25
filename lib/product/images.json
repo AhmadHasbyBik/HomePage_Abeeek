@@ -1,0 +1,1438 @@
+{
+  "id": {
+    "all/semua-tema": {
+      "src": "/images/product/id/all/semua-tema.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "laundry/cover": {
+      "src": "/images/product/id/laundry/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "laundry/carousel-1": {
+      "src": "/images/product/id/laundry/carousel-1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "laundry/carousel-2": {
+      "src": "/images/product/id/laundry/carousel-2.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "laundry/carousel-3": {
+      "src": "/images/product/id/laundry/carousel-3.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "laundry/carousel-4": {
+      "src": "/images/product/id/laundry/carousel-4.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "laundry/carousel-5": {
+      "src": "/images/product/id/laundry/carousel-5.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "laundry/page": {
+      "src": "/images/product/id/laundry/page.webp",
+      "width": 720,
+      "height": 3923
+    },
+    "laundry/desktop-1": {
+      "src": "/images/product/id/laundry/desktop-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "laundry/desktop-2": {
+      "src": "/images/product/id/laundry/desktop-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "laundry/desktop-3": {
+      "src": "/images/product/id/laundry/desktop-3.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "laundry/mobile-1": {
+      "src": "/images/product/id/laundry/mobile-1.webp",
+      "width": 585,
+      "height": 1266,
+      "statusBar": {
+        "bg": "#dbede7",
+        "dark": false
+      }
+    },
+    "laundry/mobile-2": {
+      "src": "/images/product/id/laundry/mobile-2.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "laundry/mobile-3": {
+      "src": "/images/product/id/laundry/mobile-3.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "kopi/cover": {
+      "src": "/images/product/id/kopi/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kopi/carousel-1": {
+      "src": "/images/product/id/kopi/carousel-1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kopi/carousel-2": {
+      "src": "/images/product/id/kopi/carousel-2.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kopi/carousel-3": {
+      "src": "/images/product/id/kopi/carousel-3.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kopi/carousel-4": {
+      "src": "/images/product/id/kopi/carousel-4.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kopi/carousel-5": {
+      "src": "/images/product/id/kopi/carousel-5.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kopi/page": {
+      "src": "/images/product/id/kopi/page.webp",
+      "width": 720,
+      "height": 4081
+    },
+    "kopi/desktop-1": {
+      "src": "/images/product/id/kopi/desktop-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "kopi/desktop-2": {
+      "src": "/images/product/id/kopi/desktop-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "kopi/desktop-3": {
+      "src": "/images/product/id/kopi/desktop-3.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "kopi/mobile-1": {
+      "src": "/images/product/id/kopi/mobile-1.webp",
+      "width": 585,
+      "height": 1266,
+      "statusBar": {
+        "bg": "#f5e7de",
+        "dark": false
+      }
+    },
+    "kopi/mobile-2": {
+      "src": "/images/product/id/kopi/mobile-2.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "kopi/mobile-3": {
+      "src": "/images/product/id/kopi/mobile-3.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "bakery/cover": {
+      "src": "/images/product/id/bakery/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "bakery/carousel-1": {
+      "src": "/images/product/id/bakery/carousel-1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "bakery/carousel-2": {
+      "src": "/images/product/id/bakery/carousel-2.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "bakery/carousel-3": {
+      "src": "/images/product/id/bakery/carousel-3.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "bakery/carousel-4": {
+      "src": "/images/product/id/bakery/carousel-4.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "bakery/carousel-5": {
+      "src": "/images/product/id/bakery/carousel-5.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "bakery/page": {
+      "src": "/images/product/id/bakery/page.webp",
+      "width": 720,
+      "height": 4153
+    },
+    "bakery/desktop-1": {
+      "src": "/images/product/id/bakery/desktop-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "bakery/desktop-2": {
+      "src": "/images/product/id/bakery/desktop-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "bakery/desktop-3": {
+      "src": "/images/product/id/bakery/desktop-3.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "bakery/mobile-1": {
+      "src": "/images/product/id/bakery/mobile-1.webp",
+      "width": 585,
+      "height": 1266,
+      "statusBar": {
+        "bg": "#fcf1d2",
+        "dark": false
+      }
+    },
+    "bakery/mobile-2": {
+      "src": "/images/product/id/bakery/mobile-2.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "bakery/mobile-3": {
+      "src": "/images/product/id/bakery/mobile-3.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "arsitek/cover": {
+      "src": "/images/product/id/arsitek/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "arsitek/carousel-1": {
+      "src": "/images/product/id/arsitek/carousel-1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "arsitek/carousel-2": {
+      "src": "/images/product/id/arsitek/carousel-2.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "arsitek/carousel-3": {
+      "src": "/images/product/id/arsitek/carousel-3.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "arsitek/carousel-4": {
+      "src": "/images/product/id/arsitek/carousel-4.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "arsitek/carousel-5": {
+      "src": "/images/product/id/arsitek/carousel-5.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "arsitek/page": {
+      "src": "/images/product/id/arsitek/page.webp",
+      "width": 720,
+      "height": 6491
+    },
+    "arsitek/desktop-1": {
+      "src": "/images/product/id/arsitek/desktop-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "arsitek/desktop-2": {
+      "src": "/images/product/id/arsitek/desktop-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "arsitek/desktop-3": {
+      "src": "/images/product/id/arsitek/desktop-3.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "arsitek/mobile-1": {
+      "src": "/images/product/id/arsitek/mobile-1.webp",
+      "width": 585,
+      "height": 1266,
+      "statusBar": {
+        "bg": "#f2f0eb",
+        "dark": false
+      }
+    },
+    "arsitek/mobile-2": {
+      "src": "/images/product/id/arsitek/mobile-2.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "arsitek/mobile-3": {
+      "src": "/images/product/id/arsitek/mobile-3.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "arsitek/admin-login": {
+      "src": "/images/product/id/arsitek/admin-login.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "arsitek/admin-1": {
+      "src": "/images/product/id/arsitek/admin-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "properti/cover": {
+      "src": "/images/product/id/properti/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "properti/carousel-1": {
+      "src": "/images/product/id/properti/carousel-1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "properti/carousel-2": {
+      "src": "/images/product/id/properti/carousel-2.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "properti/carousel-3": {
+      "src": "/images/product/id/properti/carousel-3.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "properti/carousel-4": {
+      "src": "/images/product/id/properti/carousel-4.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "properti/carousel-5": {
+      "src": "/images/product/id/properti/carousel-5.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "properti/page": {
+      "src": "/images/product/id/properti/page.webp",
+      "width": 720,
+      "height": 7603
+    },
+    "properti/desktop-1": {
+      "src": "/images/product/id/properti/desktop-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "properti/desktop-2": {
+      "src": "/images/product/id/properti/desktop-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "properti/desktop-3": {
+      "src": "/images/product/id/properti/desktop-3.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "properti/mobile-1": {
+      "src": "/images/product/id/properti/mobile-1.webp",
+      "width": 585,
+      "height": 1266,
+      "statusBar": {
+        "bg": "#f4f3ef",
+        "dark": false
+      }
+    },
+    "properti/mobile-2": {
+      "src": "/images/product/id/properti/mobile-2.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "properti/mobile-3": {
+      "src": "/images/product/id/properti/mobile-3.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "properti/admin-login": {
+      "src": "/images/product/id/properti/admin-login.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "properti/admin-1": {
+      "src": "/images/product/id/properti/admin-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "klinik/cover": {
+      "src": "/images/product/id/klinik/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "klinik/carousel-1": {
+      "src": "/images/product/id/klinik/carousel-1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "klinik/carousel-2": {
+      "src": "/images/product/id/klinik/carousel-2.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "klinik/carousel-3": {
+      "src": "/images/product/id/klinik/carousel-3.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "klinik/carousel-4": {
+      "src": "/images/product/id/klinik/carousel-4.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "klinik/carousel-5": {
+      "src": "/images/product/id/klinik/carousel-5.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "klinik/page": {
+      "src": "/images/product/id/klinik/page.webp",
+      "width": 720,
+      "height": 7386
+    },
+    "klinik/desktop-1": {
+      "src": "/images/product/id/klinik/desktop-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "klinik/desktop-2": {
+      "src": "/images/product/id/klinik/desktop-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "klinik/desktop-3": {
+      "src": "/images/product/id/klinik/desktop-3.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "klinik/mobile-1": {
+      "src": "/images/product/id/klinik/mobile-1.webp",
+      "width": 585,
+      "height": 1266,
+      "statusBar": {
+        "bg": "#efd2d7",
+        "dark": false
+      }
+    },
+    "klinik/mobile-2": {
+      "src": "/images/product/id/klinik/mobile-2.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "klinik/mobile-3": {
+      "src": "/images/product/id/klinik/mobile-3.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "klinik/admin-login": {
+      "src": "/images/product/id/klinik/admin-login.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "klinik/admin-1": {
+      "src": "/images/product/id/klinik/admin-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "pajak/cover": {
+      "src": "/images/product/id/pajak/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "pajak/carousel-1": {
+      "src": "/images/product/id/pajak/carousel-1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "pajak/carousel-2": {
+      "src": "/images/product/id/pajak/carousel-2.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "pajak/carousel-3": {
+      "src": "/images/product/id/pajak/carousel-3.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "pajak/carousel-4": {
+      "src": "/images/product/id/pajak/carousel-4.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "pajak/carousel-5": {
+      "src": "/images/product/id/pajak/carousel-5.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "pajak/multi": {
+      "src": "/images/product/id/pajak/multi.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "pajak/page": {
+      "src": "/images/product/id/pajak/page.webp",
+      "width": 720,
+      "height": 5681
+    },
+    "pajak/desktop-1": {
+      "src": "/images/product/id/pajak/desktop-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "pajak/desktop-2": {
+      "src": "/images/product/id/pajak/desktop-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "pajak/desktop-3": {
+      "src": "/images/product/id/pajak/desktop-3.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "pajak/mobile-1": {
+      "src": "/images/product/id/pajak/mobile-1.webp",
+      "width": 585,
+      "height": 1266,
+      "statusBar": {
+        "bg": "#f4f6ef",
+        "dark": false
+      }
+    },
+    "pajak/mobile-2": {
+      "src": "/images/product/id/pajak/mobile-2.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "pajak/mobile-3": {
+      "src": "/images/product/id/pajak/mobile-3.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "pajak/admin-login": {
+      "src": "/images/product/id/pajak/admin-login.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "pajak/admin-1": {
+      "src": "/images/product/id/pajak/admin-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "pajak/admin-2": {
+      "src": "/images/product/id/pajak/admin-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "kontraktor/cover": {
+      "src": "/images/product/id/kontraktor/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kontraktor/carousel-1": {
+      "src": "/images/product/id/kontraktor/carousel-1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kontraktor/carousel-2": {
+      "src": "/images/product/id/kontraktor/carousel-2.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kontraktor/carousel-3": {
+      "src": "/images/product/id/kontraktor/carousel-3.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kontraktor/carousel-4": {
+      "src": "/images/product/id/kontraktor/carousel-4.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kontraktor/carousel-5": {
+      "src": "/images/product/id/kontraktor/carousel-5.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kontraktor/multi": {
+      "src": "/images/product/id/kontraktor/multi.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kontraktor/page": {
+      "src": "/images/product/id/kontraktor/page.webp",
+      "width": 720,
+      "height": 6002
+    },
+    "kontraktor/desktop-1": {
+      "src": "/images/product/id/kontraktor/desktop-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "kontraktor/desktop-2": {
+      "src": "/images/product/id/kontraktor/desktop-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "kontraktor/desktop-3": {
+      "src": "/images/product/id/kontraktor/desktop-3.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "kontraktor/mobile-1": {
+      "src": "/images/product/id/kontraktor/mobile-1.webp",
+      "width": 585,
+      "height": 1266,
+      "statusBar": {
+        "bg": "#262c3c",
+        "dark": true
+      }
+    },
+    "kontraktor/mobile-2": {
+      "src": "/images/product/id/kontraktor/mobile-2.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "kontraktor/mobile-3": {
+      "src": "/images/product/id/kontraktor/mobile-3.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "kontraktor/admin-login": {
+      "src": "/images/product/id/kontraktor/admin-login.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "kontraktor/admin-1": {
+      "src": "/images/product/id/kontraktor/admin-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "kontraktor/admin-2": {
+      "src": "/images/product/id/kontraktor/admin-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "logistik/cover": {
+      "src": "/images/product/id/logistik/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "logistik/carousel-1": {
+      "src": "/images/product/id/logistik/carousel-1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "logistik/carousel-2": {
+      "src": "/images/product/id/logistik/carousel-2.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "logistik/carousel-3": {
+      "src": "/images/product/id/logistik/carousel-3.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "logistik/carousel-4": {
+      "src": "/images/product/id/logistik/carousel-4.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "logistik/carousel-5": {
+      "src": "/images/product/id/logistik/carousel-5.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "logistik/multi": {
+      "src": "/images/product/id/logistik/multi.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "logistik/page": {
+      "src": "/images/product/id/logistik/page.webp",
+      "width": 720,
+      "height": 5443
+    },
+    "logistik/desktop-1": {
+      "src": "/images/product/id/logistik/desktop-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "logistik/desktop-2": {
+      "src": "/images/product/id/logistik/desktop-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "logistik/desktop-3": {
+      "src": "/images/product/id/logistik/desktop-3.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "logistik/mobile-1": {
+      "src": "/images/product/id/logistik/mobile-1.webp",
+      "width": 585,
+      "height": 1266,
+      "statusBar": {
+        "bg": "#281b50",
+        "dark": true
+      }
+    },
+    "logistik/mobile-2": {
+      "src": "/images/product/id/logistik/mobile-2.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "logistik/mobile-3": {
+      "src": "/images/product/id/logistik/mobile-3.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "logistik/admin-login": {
+      "src": "/images/product/id/logistik/admin-login.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "logistik/admin-1": {
+      "src": "/images/product/id/logistik/admin-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "logistik/admin-2": {
+      "src": "/images/product/id/logistik/admin-2.webp",
+      "width": 1600,
+      "height": 1000
+    }
+  },
+  "en": {
+    "all/semua-tema": {
+      "src": "/images/product/en/all/semua-tema.webp",
+      "width": 1920,
+      "height": 1080
+    },
+    "laundry/cover": {
+      "src": "/images/product/en/laundry/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "laundry/carousel-1": {
+      "src": "/images/product/en/laundry/carousel-1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "laundry/carousel-2": {
+      "src": "/images/product/en/laundry/carousel-2.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "laundry/carousel-3": {
+      "src": "/images/product/en/laundry/carousel-3.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "laundry/carousel-4": {
+      "src": "/images/product/en/laundry/carousel-4.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "laundry/carousel-5": {
+      "src": "/images/product/en/laundry/carousel-5.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "laundry/page": {
+      "src": "/images/product/en/laundry/page.webp",
+      "width": 720,
+      "height": 3795
+    },
+    "laundry/desktop-1": {
+      "src": "/images/product/en/laundry/desktop-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "laundry/desktop-2": {
+      "src": "/images/product/en/laundry/desktop-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "laundry/desktop-3": {
+      "src": "/images/product/en/laundry/desktop-3.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "laundry/mobile-1": {
+      "src": "/images/product/en/laundry/mobile-1.webp",
+      "width": 585,
+      "height": 1266,
+      "statusBar": {
+        "bg": "#dbede7",
+        "dark": false
+      }
+    },
+    "laundry/mobile-2": {
+      "src": "/images/product/en/laundry/mobile-2.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "laundry/mobile-3": {
+      "src": "/images/product/en/laundry/mobile-3.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "kopi/cover": {
+      "src": "/images/product/en/kopi/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kopi/carousel-1": {
+      "src": "/images/product/en/kopi/carousel-1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kopi/carousel-2": {
+      "src": "/images/product/en/kopi/carousel-2.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kopi/carousel-3": {
+      "src": "/images/product/en/kopi/carousel-3.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kopi/carousel-4": {
+      "src": "/images/product/en/kopi/carousel-4.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kopi/carousel-5": {
+      "src": "/images/product/en/kopi/carousel-5.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kopi/page": {
+      "src": "/images/product/en/kopi/page.webp",
+      "width": 720,
+      "height": 4006
+    },
+    "kopi/desktop-1": {
+      "src": "/images/product/en/kopi/desktop-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "kopi/desktop-2": {
+      "src": "/images/product/en/kopi/desktop-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "kopi/desktop-3": {
+      "src": "/images/product/en/kopi/desktop-3.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "kopi/mobile-1": {
+      "src": "/images/product/en/kopi/mobile-1.webp",
+      "width": 585,
+      "height": 1266,
+      "statusBar": {
+        "bg": "#f5e7de",
+        "dark": false
+      }
+    },
+    "kopi/mobile-2": {
+      "src": "/images/product/en/kopi/mobile-2.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "kopi/mobile-3": {
+      "src": "/images/product/en/kopi/mobile-3.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "bakery/cover": {
+      "src": "/images/product/en/bakery/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "bakery/carousel-1": {
+      "src": "/images/product/en/bakery/carousel-1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "bakery/carousel-2": {
+      "src": "/images/product/en/bakery/carousel-2.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "bakery/carousel-3": {
+      "src": "/images/product/en/bakery/carousel-3.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "bakery/carousel-4": {
+      "src": "/images/product/en/bakery/carousel-4.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "bakery/carousel-5": {
+      "src": "/images/product/en/bakery/carousel-5.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "bakery/page": {
+      "src": "/images/product/en/bakery/page.webp",
+      "width": 720,
+      "height": 3984
+    },
+    "bakery/desktop-1": {
+      "src": "/images/product/en/bakery/desktop-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "bakery/desktop-2": {
+      "src": "/images/product/en/bakery/desktop-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "bakery/desktop-3": {
+      "src": "/images/product/en/bakery/desktop-3.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "bakery/mobile-1": {
+      "src": "/images/product/en/bakery/mobile-1.webp",
+      "width": 585,
+      "height": 1266,
+      "statusBar": {
+        "bg": "#fcf1d2",
+        "dark": false
+      }
+    },
+    "bakery/mobile-2": {
+      "src": "/images/product/en/bakery/mobile-2.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "bakery/mobile-3": {
+      "src": "/images/product/en/bakery/mobile-3.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "arsitek/cover": {
+      "src": "/images/product/en/arsitek/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "arsitek/carousel-1": {
+      "src": "/images/product/en/arsitek/carousel-1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "arsitek/carousel-2": {
+      "src": "/images/product/en/arsitek/carousel-2.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "arsitek/carousel-3": {
+      "src": "/images/product/en/arsitek/carousel-3.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "arsitek/carousel-4": {
+      "src": "/images/product/en/arsitek/carousel-4.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "arsitek/carousel-5": {
+      "src": "/images/product/en/arsitek/carousel-5.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "arsitek/page": {
+      "src": "/images/product/en/arsitek/page.webp",
+      "width": 720,
+      "height": 6335
+    },
+    "arsitek/desktop-1": {
+      "src": "/images/product/en/arsitek/desktop-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "arsitek/desktop-2": {
+      "src": "/images/product/en/arsitek/desktop-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "arsitek/desktop-3": {
+      "src": "/images/product/en/arsitek/desktop-3.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "arsitek/mobile-1": {
+      "src": "/images/product/en/arsitek/mobile-1.webp",
+      "width": 585,
+      "height": 1266,
+      "statusBar": {
+        "bg": "#f2f0eb",
+        "dark": false
+      }
+    },
+    "arsitek/mobile-2": {
+      "src": "/images/product/en/arsitek/mobile-2.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "arsitek/mobile-3": {
+      "src": "/images/product/en/arsitek/mobile-3.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "arsitek/admin-login": {
+      "src": "/images/product/en/arsitek/admin-login.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "arsitek/admin-1": {
+      "src": "/images/product/en/arsitek/admin-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "properti/cover": {
+      "src": "/images/product/en/properti/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "properti/carousel-1": {
+      "src": "/images/product/en/properti/carousel-1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "properti/carousel-2": {
+      "src": "/images/product/en/properti/carousel-2.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "properti/carousel-3": {
+      "src": "/images/product/en/properti/carousel-3.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "properti/carousel-4": {
+      "src": "/images/product/en/properti/carousel-4.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "properti/carousel-5": {
+      "src": "/images/product/en/properti/carousel-5.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "properti/page": {
+      "src": "/images/product/en/properti/page.webp",
+      "width": 720,
+      "height": 7457
+    },
+    "properti/desktop-1": {
+      "src": "/images/product/en/properti/desktop-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "properti/desktop-2": {
+      "src": "/images/product/en/properti/desktop-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "properti/desktop-3": {
+      "src": "/images/product/en/properti/desktop-3.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "properti/mobile-1": {
+      "src": "/images/product/en/properti/mobile-1.webp",
+      "width": 585,
+      "height": 1266,
+      "statusBar": {
+        "bg": "#f4f3ef",
+        "dark": false
+      }
+    },
+    "properti/mobile-2": {
+      "src": "/images/product/en/properti/mobile-2.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "properti/mobile-3": {
+      "src": "/images/product/en/properti/mobile-3.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "properti/admin-login": {
+      "src": "/images/product/en/properti/admin-login.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "properti/admin-1": {
+      "src": "/images/product/en/properti/admin-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "klinik/cover": {
+      "src": "/images/product/en/klinik/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "klinik/carousel-1": {
+      "src": "/images/product/en/klinik/carousel-1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "klinik/carousel-2": {
+      "src": "/images/product/en/klinik/carousel-2.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "klinik/carousel-3": {
+      "src": "/images/product/en/klinik/carousel-3.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "klinik/carousel-4": {
+      "src": "/images/product/en/klinik/carousel-4.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "klinik/carousel-5": {
+      "src": "/images/product/en/klinik/carousel-5.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "klinik/page": {
+      "src": "/images/product/en/klinik/page.webp",
+      "width": 720,
+      "height": 7158
+    },
+    "klinik/desktop-1": {
+      "src": "/images/product/en/klinik/desktop-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "klinik/desktop-2": {
+      "src": "/images/product/en/klinik/desktop-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "klinik/desktop-3": {
+      "src": "/images/product/en/klinik/desktop-3.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "klinik/mobile-1": {
+      "src": "/images/product/en/klinik/mobile-1.webp",
+      "width": 585,
+      "height": 1266,
+      "statusBar": {
+        "bg": "#eed3d6",
+        "dark": false
+      }
+    },
+    "klinik/mobile-2": {
+      "src": "/images/product/en/klinik/mobile-2.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "klinik/mobile-3": {
+      "src": "/images/product/en/klinik/mobile-3.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "klinik/admin-login": {
+      "src": "/images/product/en/klinik/admin-login.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "klinik/admin-1": {
+      "src": "/images/product/en/klinik/admin-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "pajak/cover": {
+      "src": "/images/product/en/pajak/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "pajak/carousel-1": {
+      "src": "/images/product/en/pajak/carousel-1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "pajak/carousel-2": {
+      "src": "/images/product/en/pajak/carousel-2.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "pajak/carousel-3": {
+      "src": "/images/product/en/pajak/carousel-3.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "pajak/carousel-4": {
+      "src": "/images/product/en/pajak/carousel-4.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "pajak/carousel-5": {
+      "src": "/images/product/en/pajak/carousel-5.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "pajak/multi": {
+      "src": "/images/product/en/pajak/multi.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "pajak/page": {
+      "src": "/images/product/en/pajak/page.webp",
+      "width": 720,
+      "height": 5687
+    },
+    "pajak/desktop-1": {
+      "src": "/images/product/en/pajak/desktop-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "pajak/desktop-2": {
+      "src": "/images/product/en/pajak/desktop-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "pajak/desktop-3": {
+      "src": "/images/product/en/pajak/desktop-3.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "pajak/mobile-1": {
+      "src": "/images/product/en/pajak/mobile-1.webp",
+      "width": 585,
+      "height": 1266,
+      "statusBar": {
+        "bg": "#f4f6ef",
+        "dark": false
+      }
+    },
+    "pajak/mobile-2": {
+      "src": "/images/product/en/pajak/mobile-2.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "pajak/mobile-3": {
+      "src": "/images/product/en/pajak/mobile-3.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "pajak/admin-login": {
+      "src": "/images/product/en/pajak/admin-login.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "pajak/admin-1": {
+      "src": "/images/product/en/pajak/admin-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "pajak/admin-2": {
+      "src": "/images/product/en/pajak/admin-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "kontraktor/cover": {
+      "src": "/images/product/en/kontraktor/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kontraktor/carousel-1": {
+      "src": "/images/product/en/kontraktor/carousel-1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kontraktor/carousel-2": {
+      "src": "/images/product/en/kontraktor/carousel-2.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kontraktor/carousel-3": {
+      "src": "/images/product/en/kontraktor/carousel-3.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kontraktor/carousel-4": {
+      "src": "/images/product/en/kontraktor/carousel-4.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kontraktor/carousel-5": {
+      "src": "/images/product/en/kontraktor/carousel-5.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kontraktor/multi": {
+      "src": "/images/product/en/kontraktor/multi.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "kontraktor/page": {
+      "src": "/images/product/en/kontraktor/page.webp",
+      "width": 720,
+      "height": 5839
+    },
+    "kontraktor/desktop-1": {
+      "src": "/images/product/en/kontraktor/desktop-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "kontraktor/desktop-2": {
+      "src": "/images/product/en/kontraktor/desktop-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "kontraktor/desktop-3": {
+      "src": "/images/product/en/kontraktor/desktop-3.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "kontraktor/mobile-1": {
+      "src": "/images/product/en/kontraktor/mobile-1.webp",
+      "width": 585,
+      "height": 1266,
+      "statusBar": {
+        "bg": "#252b3d",
+        "dark": true
+      }
+    },
+    "kontraktor/mobile-2": {
+      "src": "/images/product/en/kontraktor/mobile-2.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "kontraktor/mobile-3": {
+      "src": "/images/product/en/kontraktor/mobile-3.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "kontraktor/admin-login": {
+      "src": "/images/product/en/kontraktor/admin-login.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "kontraktor/admin-1": {
+      "src": "/images/product/en/kontraktor/admin-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "kontraktor/admin-2": {
+      "src": "/images/product/en/kontraktor/admin-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "logistik/cover": {
+      "src": "/images/product/en/logistik/cover.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "logistik/carousel-1": {
+      "src": "/images/product/en/logistik/carousel-1.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "logistik/carousel-2": {
+      "src": "/images/product/en/logistik/carousel-2.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "logistik/carousel-3": {
+      "src": "/images/product/en/logistik/carousel-3.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "logistik/carousel-4": {
+      "src": "/images/product/en/logistik/carousel-4.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "logistik/carousel-5": {
+      "src": "/images/product/en/logistik/carousel-5.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "logistik/multi": {
+      "src": "/images/product/en/logistik/multi.webp",
+      "width": 1080,
+      "height": 1080
+    },
+    "logistik/page": {
+      "src": "/images/product/en/logistik/page.webp",
+      "width": 720,
+      "height": 5409
+    },
+    "logistik/desktop-1": {
+      "src": "/images/product/en/logistik/desktop-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "logistik/desktop-2": {
+      "src": "/images/product/en/logistik/desktop-2.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "logistik/desktop-3": {
+      "src": "/images/product/en/logistik/desktop-3.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "logistik/mobile-1": {
+      "src": "/images/product/en/logistik/mobile-1.webp",
+      "width": 585,
+      "height": 1266,
+      "statusBar": {
+        "bg": "#281b50",
+        "dark": true
+      }
+    },
+    "logistik/mobile-2": {
+      "src": "/images/product/en/logistik/mobile-2.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "logistik/mobile-3": {
+      "src": "/images/product/en/logistik/mobile-3.webp",
+      "width": 585,
+      "height": 1266
+    },
+    "logistik/admin-login": {
+      "src": "/images/product/en/logistik/admin-login.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "logistik/admin-1": {
+      "src": "/images/product/en/logistik/admin-1.webp",
+      "width": 1600,
+      "height": 1000
+    },
+    "logistik/admin-2": {
+      "src": "/images/product/en/logistik/admin-2.webp",
+      "width": 1600,
+      "height": 1000
+    }
+  }
+}

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { Box, Button, Grid, Text, chakra } from '@chakra-ui/react'
 import { GiLantern } from 'react-icons/gi'
 import { IoRefresh, IoReturnUpBack } from 'react-icons/io5'
+import { useT } from '../lang'
 import GameStats from './game-stats'
 
 const SIZE = 5
@@ -49,6 +50,7 @@ const FIRST = [6, 12, 18].reduce(
 )
 
 export default function LanternLights() {
+  const t = useT()
   const [start, setStart] = useState<boolean[]>(FIRST)
   const [lit, setLit] = useState<boolean[]>(FIRST)
   const [moves, setMoves] = useState(0)
@@ -93,16 +95,26 @@ export default function LanternLights() {
     <Box>
       <GameStats
         stats={[
-          { label: 'Moves', value: moves },
-          { label: 'Lit', value: `${count}/${CELLS}`, highlight: won },
-          { label: 'Solved', value: solved }
+          { label: t('Moves', 'Langkah'), value: moves },
+          {
+            label: t('Lit', 'Menyala'),
+            value: `${count}/${CELLS}`,
+            highlight: won
+          },
+          { label: t('Solved', 'Selesai'), value: solved }
         ]}
       />
 
       <Text textAlign="center" fontWeight="semibold" mb={4} aria-live="polite">
         {won
-          ? `The castle is aglow! Solved in ${moves} moves ✨`
-          : 'Light every lantern. Each tap flips a lantern and its neighbours.'}
+          ? t(
+              `The castle is aglow! Solved in ${moves} moves ✨`,
+              `Kastel bercahaya! Selesai dalam ${moves} langkah ✨`
+            )
+          : t(
+              'Light every lantern. Each tap flips a lantern and its neighbours.',
+              'Nyalakan semua lentera. Tiap ketukan membalik lentera itu dan tetangganya.'
+            )}
       </Text>
 
       <Grid
@@ -116,7 +128,7 @@ export default function LanternLights() {
           <chakra.button
             key={i}
             type="button"
-            aria-label={`Lantern ${i + 1}, ${on ? 'lit' : 'dark'}`}
+            aria-label={`${t('Lantern', 'Lentera')} ${i + 1}, ${on ? t('lit', 'menyala') : t('dark', 'padam')}`}
             aria-pressed={on}
             onClick={() => tap(i)}
             aspectRatio={1}
@@ -154,10 +166,10 @@ export default function LanternLights() {
         flexWrap="wrap"
       >
         <Button onClick={fresh} borderRadius="full">
-          New puzzle <IoRefresh />
+          {t('New puzzle', 'Teka-teki baru')} <IoRefresh />
         </Button>
         <Button onClick={retry} variant="outline" borderRadius="full">
-          <IoReturnUpBack /> Retry
+          <IoReturnUpBack /> {t('Retry', 'Ulangi')}
         </Button>
       </Box>
     </Box>

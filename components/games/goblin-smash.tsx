@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { Box, Button, Grid, Text, chakra } from '@chakra-ui/react'
 import { GiGoblinHead, GiImpLaugh } from 'react-icons/gi'
 import { IoPlay, IoRefresh } from 'react-icons/io5'
+import { useT } from '../lang'
 import GameStats from './game-stats'
 import useBest from './use-best'
 import useInterval from '../../lib/use-interval'
@@ -17,10 +18,10 @@ type Status = 'idle' | 'running' | 'over'
 const HOLES = 9
 const ROUND_SECONDS = 30
 const POINTS: Record<Kind, number> = { goblin: 1, gold: 3, king: -3 }
-const LABEL: Record<Kind, string> = {
-  goblin: 'a goblin',
-  gold: 'a golden imp',
-  king: 'the king'
+const LABEL: Record<Kind, [en: string, id: string]> = {
+  goblin: ['a goblin', 'goblin'],
+  gold: ['a golden imp', 'imp emas'],
+  king: ['the king', 'sang raja']
 }
 
 function randomPop(prev: Pop | null): Pop {
@@ -33,6 +34,7 @@ function randomPop(prev: Pop | null): Pop {
 }
 
 export default function GoblinSmash() {
+  const t = useT()
   const [status, setStatus] = useState<Status>('idle')
   const [timeLeft, setTimeLeft] = useState(ROUND_SECONDS)
   const [score, setScore] = useState(0)
@@ -94,22 +96,31 @@ export default function GoblinSmash() {
     }
   }
 
-  let message = 'Bonk the goblins, spare the king!'
-  if (running) message = 'Golden imps are worth 3 · bonking the king costs 3'
+  let message = t(
+    'Bonk the goblins, spare the king!',
+    'Pukul goblinnya, jangan kenai sang raja!'
+  )
+  if (running)
+    message = t(
+      'Golden imps are worth 3 · bonking the king costs 3',
+      'Imp emas bernilai 3 · memukul raja mengurangi 3'
+    )
   if (status === 'over')
-    message = `Time's up! You scored ${score}${newBest ? ' · new best 🏆' : ''}`
+    message =
+      t(`Time's up! You scored ${score}`, `Waktu habis! Skor Anda ${score}`) +
+      (newBest ? t(' · new best 🏆', ' · rekor baru 🏆') : '')
 
   return (
     <Box>
       <GameStats
         stats={[
-          { label: 'Score', value: score },
+          { label: t('Score', 'Skor'), value: score },
           {
-            label: 'Time',
+            label: t('Time', 'Waktu'),
             value: `${timeLeft}s`,
             highlight: running && timeLeft <= 5
           },
-          { label: 'Best', value: best ?? '-' }
+          { label: t('Best', 'Terbaik'), value: best ?? '-' }
         ]}
       />
 
@@ -130,7 +141,7 @@ export default function GoblinSmash() {
             <chakra.button
               key={i}
               type="button"
-              aria-label={`Hole ${i + 1}${here ? `, ${LABEL[here.kind]}` : ''}`}
+              aria-label={`${t('Hole', 'Lubang')} ${i + 1}${here ? `, ${t(...LABEL[here.kind])}` : ''}`}
               onPointerDown={() => whack(i)}
               onKeyDown={e => onKey(e, i)}
               position="relative"
@@ -223,11 +234,12 @@ export default function GoblinSmash() {
         <Button onClick={start} borderRadius="full">
           {status === 'idle' ? (
             <>
-              Start <IoPlay />
+              {t('Start', 'Mulai')} <IoPlay />
             </>
           ) : (
             <>
-              {running ? 'Restart' : 'Play again'} <IoRefresh />
+              {running ? t('Restart', 'Ulangi') : t('Play again', 'Main lagi')}{' '}
+              <IoRefresh />
             </>
           )}
         </Button>

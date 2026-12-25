@@ -3,16 +3,22 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { ClientOnly, IconButton, Skeleton } from '@chakra-ui/react'
 import { IoMoon, IoSunny } from 'react-icons/io5'
+import { useT } from './lang'
 import { useColorMode } from './ui/color-mode'
 
 const ThemeToggleButton = () => {
+  const t = useT()
   const { colorMode, toggleColorMode } = useColorMode()
   const isDark = colorMode === 'dark'
 
   return (
     <ClientOnly fallback={<Skeleton boxSize="10" borderRadius="full" />}>
       <IconButton
-        aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        aria-label={
+          isDark
+            ? t('Switch to light mode', 'Ganti ke mode terang')
+            : t('Switch to dark mode', 'Ganti ke mode gelap')
+        }
         borderRadius="full"
         onClick={toggleColorMode}
         overflow="hidden"

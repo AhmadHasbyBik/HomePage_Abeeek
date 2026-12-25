@@ -10,21 +10,43 @@ import {
 } from 'react-icons/gi'
 import { IoPlay, IoRefresh } from 'react-icons/io5'
 import type { IconType } from 'react-icons'
+import { useT } from '../lang'
 import GameStats from './game-stats'
 import useBest from './use-best'
 
 type Status = 'idle' | 'showing' | 'input' | 'wait' | 'over'
 
-const PADS: { name: string; icon: IconType; color: string; tone: number }[] = [
-  { name: 'Crown', icon: GiCrown, color: '#d4a72c', tone: 523.25 },
-  { name: 'Sword', icon: GiBroadsword, color: '#7f8db3', tone: 392 },
-  { name: 'Shield', icon: GiCheckedShield, color: '#2f9e7a', tone: 329.63 },
-  { name: 'Dragon', icon: GiDragonHead, color: '#b8323f', tone: 261.63 }
+const PADS: {
+  name: [en: string, id: string]
+  icon: IconType
+  color: string
+  tone: number
+}[] = [
+  { name: ['Crown', 'Mahkota'], icon: GiCrown, color: '#d4a72c', tone: 523.25 },
+  {
+    name: ['Sword', 'Pedang'],
+    icon: GiBroadsword,
+    color: '#7f8db3',
+    tone: 392
+  },
+  {
+    name: ['Shield', 'Perisai'],
+    icon: GiCheckedShield,
+    color: '#2f9e7a',
+    tone: 329.63
+  },
+  {
+    name: ['Dragon', 'Naga'],
+    icon: GiDragonHead,
+    color: '#b8323f',
+    tone: 261.63
+  }
 ]
 
 const randomPad = () => Math.floor(Math.random() * PADS.length)
 
 export default function RoyalSignals() {
+  const t = useT()
   const [status, setStatus] = useState<Status>('idle')
   const [sequence, setSequence] = useState<number[]>([])
   const [step, setStep] = useState(0)
@@ -118,23 +140,33 @@ export default function RoyalSignals() {
   }
 
   const round = sequence.length
-  let message = 'Watch the royal signals, then repeat them in order.'
-  if (status === 'showing') message = 'Watch closely…'
-  if (status === 'input') message = `Your turn · ${step}/${round}`
-  if (status === 'wait') message = 'Correct! Next round…'
+  let message = t(
+    'Watch the royal signals, then repeat them in order.',
+    'Perhatikan sinyal kerajaan, lalu ulangi sesuai urutan.'
+  )
+  if (status === 'showing')
+    message = t('Watch closely…', 'Perhatikan baik-baik…')
+  if (status === 'input')
+    message = `${t('Your turn', 'Giliran Anda')} · ${step}/${round}`
+  if (status === 'wait')
+    message = t('Correct! Next round…', 'Benar! Ronde berikutnya…')
   if (status === 'over')
-    message = `Wrong signal! You completed ${round - 1} ${round - 1 === 1 ? 'round' : 'rounds'}${newBest ? ' · new best 🏆' : ''}`
+    message =
+      t(
+        `Wrong signal! You completed ${round - 1} ${round - 1 === 1 ? 'round' : 'rounds'}`,
+        `Sinyal salah! Anda menyelesaikan ${round - 1} ronde`
+      ) + (newBest ? t(' · new best 🏆', ' · rekor baru 🏆') : '')
 
   return (
     <Box>
       <GameStats
         stats={[
           {
-            label: 'Round',
+            label: t('Round', 'Ronde'),
             value: round || '-',
             highlight: status === 'input'
           },
-          { label: 'Best', value: best ?? '-' }
+          { label: t('Best', 'Terbaik'), value: best ?? '-' }
         ]}
       />
 
@@ -152,9 +184,9 @@ export default function RoyalSignals() {
           const on = lit === i
           return (
             <chakra.button
-              key={name}
+              key={name[0]}
               type="button"
-              aria-label={name}
+              aria-label={t(...name)}
               data-lit={on || undefined}
               onClick={() => press(i)}
               aspectRatio={1}
@@ -186,11 +218,14 @@ export default function RoyalSignals() {
         <Button onClick={start} borderRadius="full">
           {status === 'idle' ? (
             <>
-              Start <IoPlay />
+              {t('Start', 'Mulai')} <IoPlay />
             </>
           ) : (
             <>
-              {status === 'over' ? 'Play again' : 'Restart'} <IoRefresh />
+              {status === 'over'
+                ? t('Play again', 'Main lagi')
+                : t('Restart', 'Ulangi')}{' '}
+              <IoRefresh />
             </>
           )}
         </Button>

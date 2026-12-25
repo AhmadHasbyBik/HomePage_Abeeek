@@ -11,6 +11,7 @@ import {
   IoClose,
   IoLogoWhatsapp
 } from 'react-icons/io5'
+import { useT } from '../lang'
 
 const slideVariants = {
   enter: dir => ({ x: dir > 0 ? '18%' : '-18%', opacity: 0 }),
@@ -20,6 +21,7 @@ const slideVariants = {
 
 // Full-screen picture viewer: arrows, swipe, keyboard (← → Esc), thumbnails
 const Lightbox = ({ title, slides, startIndex = 0, onClose, cta }) => {
+  const t = useT()
   const [[index, dir], setState] = useState([startIndex, 0])
   const closeRef = useRef(null)
   const thumbsRef = useRef(null)
@@ -66,7 +68,7 @@ const Lightbox = ({ title, slides, startIndex = 0, onClose, cta }) => {
     <motion.div
       role="dialog"
       aria-modal="true"
-      aria-label={`Galeri ${title}`}
+      aria-label={t(`${title} gallery`, `Galeri ${title}`)}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
@@ -121,7 +123,7 @@ const Lightbox = ({ title, slides, startIndex = 0, onClose, cta }) => {
         )}
         <IconButton
           ref={closeRef}
-          aria-label="Tutup galeri"
+          aria-label={t('Close gallery', 'Tutup galeri')}
           onClick={onClose}
           borderRadius="full"
           variant="outline"
@@ -172,7 +174,7 @@ const Lightbox = ({ title, slides, startIndex = 0, onClose, cta }) => {
         {count > 1 && (
           <>
             <IconButton
-              aria-label="Gambar sebelumnya"
+              aria-label={t('Previous picture', 'Gambar sebelumnya')}
               onClick={() => go(-1)}
               position="absolute"
               left={{ base: 1, md: -14 }}
@@ -186,7 +188,7 @@ const Lightbox = ({ title, slides, startIndex = 0, onClose, cta }) => {
               <IoChevronBack />
             </IconButton>
             <IconButton
-              aria-label="Gambar berikutnya"
+              aria-label={t('Next picture', 'Gambar berikutnya')}
               onClick={() => go(1)}
               position="absolute"
               right={{ base: 1, md: -14 }}
@@ -222,7 +224,7 @@ const Lightbox = ({ title, slides, startIndex = 0, onClose, cta }) => {
             as="button"
             key={s.src}
             type="button"
-            aria-label={`Lihat gambar ${i + 1}`}
+            aria-label={t(`View picture ${i + 1}`, `Lihat gambar ${i + 1}`)}
             aria-current={i === index ? 'true' : undefined}
             onClick={() => setState([i, i > index ? 1 : -1])}
             position="relative"

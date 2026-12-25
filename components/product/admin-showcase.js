@@ -5,11 +5,13 @@ import Image from 'next/image'
 import { AnimatePresence, motion } from 'motion/react'
 import { Box, Flex, Grid, Stack, Text } from '@chakra-ui/react'
 import { IoCheckmark } from 'react-icons/io5'
+import { useT } from '../lang'
 import { BrowserFrame } from './frames'
 import { TierBadge } from './bits'
 
 // Pro vs Enterprise admin panel, switchable
 const AdminShowcase = ({ panels }) => {
+  const t = useT()
   const [active, setActive] = useState(0)
   const [shot, setShot] = useState(0)
   const panel = panels[active]
@@ -22,7 +24,12 @@ const AdminShowcase = ({ panels }) => {
       alignItems="center"
     >
       <Box>
-        <Flex gap={2} mb={5} role="tablist" aria-label="Pilih paket">
+        <Flex
+          gap={2}
+          mb={5}
+          role="tablist"
+          aria-label={t('Choose a package', 'Pilih paket')}
+        >
           {panels.map((p, i) => (
             <Box
               as="button"
@@ -106,7 +113,9 @@ const AdminShowcase = ({ panels }) => {
       </Box>
 
       <Box>
-        <BrowserFrame url="namabisnisanda.com/admin">
+        <BrowserFrame
+          url={t('yourbusiness.com/admin', 'namabisnisanda.com/admin')}
+        >
           <Box position="relative" aspectRatio={16 / 10} bg="bg.card">
             <AnimatePresence initial={false}>
               <motion.div

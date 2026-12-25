@@ -3,10 +3,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Image from 'next/image'
-import { usePathname } from 'next/navigation'
 import { AnimatePresence, motion } from 'motion/react'
 import { Box, Button, Flex, IconButton, Text } from '@chakra-ui/react'
 import { IoMusicalNotes, IoVolumeMute } from 'react-icons/io5'
+import { useLang, useT } from './lang'
 import catIcon from '../public/knight-cat-icon.png'
 
 const TRACK = '/audio/got_music.mp3'
@@ -219,53 +219,50 @@ const SoundPrompt = ({ lang, onYes, onNo }) => {
   )
 }
 
-// Background music, off until the visitor turns it on. On the first page of
-// a visit a small card asks whether to play it; the answer is kept for the
-// rest of the visit, and the navbar button toggles it at any time.
-const MusicButton = () => {
-  const pathname = usePathname() || '/'
-  const audioRef = useRef(null)
-  const frameRef = useRef(0)
-  const stopRef = useRef(0)
-  const [playing, setPlaying] = useState(false)
-  const [asking, setAsking] = useState(false)
+// The player outlives the button: switching language rebuilds the navbar, and
+// the tune should carry on through it
+const player = { audio: null, frame: { current: 0 }, stopTimer: 0 }
 
-  useEffect(() => {
+const getAudio = () => {
+  if (!player.audio) {
     const audio = new Audio()
     audio.preload = 'none'
     audio.loop = true
     audio.volume = 0
-    audioRef.current = audio
-    // timers live in refs; keep the ref objects for the cleanup below
-    const frames = frameRef
-    const stops = stopRef
+    player.audio = audio
+  }
+  return player.audio
+}
 
-    let timer
-    if (sessionStorage.getItem(ASKED_KEY) !== '1') {
-      timer = setTimeout(() => setAsking(true), 700)
-    }
+// Background music, off until the visitor turns it on. On the first page of
+// a visit a small card asks whether to play it; the answer is kept for the
+// rest of the visit, and the navbar button toggles it at any time.
+const MusicButton = () => {
+  const lang = useLang()
+  const t = useT()
+  const label = playing =>
+    playing ? t('Pause music', 'Jeda musik') : t('Play music', 'Putar musik')
+  const [playing, setPlaying] = useState(
+    () => player.audio !== null && !player.audio.paused
+  )
+  const [asking, setAsking] = useState(false)
 
-    return () => {
-      clearTimeout(timer)
-      cancelAnimationFrame(frames.current)
-      clearTimeout(stops.current)
-      audio.pause()
-      audio.removeAttribute('src')
-      audioRef.current = null
-    }
+  useEffect(() => {
+    if (sessionStorage.getItem(ASKED_KEY) === '1') return
+    const timer = setTimeout(() => setAsking(true), 700)
+    return () => clearTimeout(timer)
   }, [])
 
   const play = useCallback(() => {
-    const audio = audioRef.current
-    if (!audio) return
-    clearTimeout(stopRef.current)
+    const audio = getAudio()
+    clearTimeout(player.stopTimer)
     if (!audio.src) audio.src = TRACK
     if (audio.paused) audio.volume = 0
     setPlaying(true)
     // called straight from a click, so browsers (iOS included) allow sound
     audio
       .play()
-      .then(() => fade(audio, frameRef, VOLUME))
+      .then(() => fade(audio, player.frame, VOLUME))
       .catch(err => {
         console.warn('Music could not start:', err)
         setPlaying(false)
@@ -273,12 +270,11 @@ const MusicButton = () => {
   }, [])
 
   const stop = useCallback(() => {
-    const audio = audioRef.current
-    if (!audio) return
+    const audio = getAudio()
     setPlaying(false)
-    fade(audio, frameRef, 0)
+    fade(audio, player.frame, 0)
     // pause on a timer so it happens even if animation frames are slow
-    stopRef.current = setTimeout(() => audio.pause(), FADE_MS)
+    player.stopTimer = setTimeout(() => audio.pause(), FADE_MS)
   }, [])
 
   const answer = useCallback(
@@ -295,9 +291,9 @@ const MusicButton = () => {
   return (
     <>
       <IconButton
-        aria-label={playing ? 'Pause music' : 'Play music'}
+        aria-label={label(playing)}
         aria-pressed={playing}
-        title={playing ? 'Pause music' : 'Play music'}
+        title={label(playing)}
         variant={playing ? 'solid' : 'outline'}
         borderRadius="full"
         onClick={() => {
@@ -319,13 +315,7 @@ const MusicButton = () => {
       </IconButton>
 
       <AnimatePresence>
-        {asking && (
-          <SoundPrompt
-            lang={pathname.startsWith('/product') ? 'id' : 'en'}
-            onYes={onYes}
-            onNo={onNo}
-          />
-        )}
+        {asking && <SoundPrompt lang={lang} onYes={onYes} onNo={onNo} />}
       </AnimatePresence>
     </>
   )

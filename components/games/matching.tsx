@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Box, Button, Text } from '@chakra-ui/react'
 import { IoRefresh } from 'react-icons/io5'
+import { useT } from '../lang'
 import GameStats from './game-stats'
 
 const OBJECTS = ['🤖', '👽', '👻', '🤡', '🐧', '🦚', '😄', '🚀']
@@ -16,6 +17,7 @@ const shuffle = () =>
     .map(({ value }) => value)
 
 export default function Matching() {
+  const t = useT()
   const [cards, setCards] = useState<string[]>([])
   const [open, setOpen] = useState<number[]>([])
   const [matched, setMatched] = useState<number[]>([])
@@ -83,16 +85,26 @@ export default function Matching() {
     <Box>
       <GameStats
         stats={[
-          { label: 'Moves', value: moves },
-          { label: 'Pairs', value: `${matched.length / 2}/${OBJECTS.length}` },
-          { label: 'Best', value: best ?? '-', highlight: finished }
+          { label: t('Moves', 'Langkah'), value: moves },
+          {
+            label: t('Pairs', 'Pasangan'),
+            value: `${matched.length / 2}/${OBJECTS.length}`
+          },
+          {
+            label: t('Best', 'Terbaik'),
+            value: best ?? '-',
+            highlight: finished
+          }
         ]}
       />
 
       <Text textAlign="center" fontWeight="semibold" mb={3} aria-live="polite">
         {finished
-          ? `Well done! You found every pair in ${moves} moves 🎉`
-          : 'Find all the matching pairs'}
+          ? t(
+              `Well done! You found every pair in ${moves} moves 🎉`,
+              `Hebat! Semua pasangan ditemukan dalam ${moves} langkah 🎉`
+            )
+          : t('Find all the matching pairs', 'Temukan semua pasangan gambar')}
       </Text>
 
       <div className="memory-board">
@@ -105,7 +117,11 @@ export default function Matching() {
             <button
               type="button"
               key={i}
-              aria-label={isOpen ? value : `Hidden card ${i + 1}`}
+              aria-label={
+                isOpen
+                  ? value
+                  : t(`Hidden card ${i + 1}`, `Kartu tertutup ${i + 1}`)
+              }
               onClick={() => flip(i)}
               className={`memory-card${isOpen ? ' is-open' : ''}${
                 matched.includes(i) ? ' is-matched' : ''
@@ -122,7 +138,7 @@ export default function Matching() {
 
       <Box display="flex" justifyContent="center" mt={5}>
         <Button onClick={newGame} borderRadius="full">
-          New game <IoRefresh />
+          {t('New game', 'Game baru')} <IoRefresh />
         </Button>
       </Box>
     </Box>
