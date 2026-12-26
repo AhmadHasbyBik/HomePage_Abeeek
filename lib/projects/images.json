@@ -1,0 +1,337 @@
+{
+  "labahasa": {
+    "login": {
+      "src": "/images/projects/labahasa/login.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "dashboard-usage": {
+      "src": "/images/projects/labahasa/dashboard-usage.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "voice-report": {
+      "src": "/images/projects/labahasa/voice-report.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "agent-builder": {
+      "src": "/images/projects/labahasa/agent-builder.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "agent-llm": {
+      "src": "/images/projects/labahasa/agent-llm.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "agent-telephony": {
+      "src": "/images/projects/labahasa/agent-telephony.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "agent-widget-embed": {
+      "src": "/images/projects/labahasa/agent-widget-embed.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "livekit-ready": {
+      "src": "/images/projects/labahasa/livekit-ready.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "livekit-call-thinking": {
+      "src": "/images/projects/labahasa/livekit-call-thinking.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "voice-widget-idle": {
+      "src": "/images/projects/labahasa/voice-widget-idle.webp",
+      "width": 1350,
+      "height": 1050
+    },
+    "voice-widget-call": {
+      "src": "/images/projects/labahasa/voice-widget-call.webp",
+      "width": 1350,
+      "height": 1050
+    },
+    "outbound-calls": {
+      "src": "/images/projects/labahasa/outbound-calls.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "voice-history": {
+      "src": "/images/projects/labahasa/voice-history.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "conversation-transcript": {
+      "src": "/images/projects/labahasa/conversation-transcript.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "llm-playground": {
+      "src": "/images/projects/labahasa/llm-playground.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "api-keys-models": {
+      "src": "/images/projects/labahasa/api-keys-models.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "api-reference": {
+      "src": "/images/projects/labahasa/api-reference.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "admin-overview": {
+      "src": "/images/projects/labahasa/admin-overview.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "admin-token-usage": {
+      "src": "/images/projects/labahasa/admin-token-usage.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "mobile-dashboard": {
+      "src": "/images/projects/labahasa/mobile-dashboard.webp",
+      "width": 780,
+      "height": 1688,
+      "phone": true,
+      "top": "#fdfefe"
+    },
+    "mobile-livekit": {
+      "src": "/images/projects/labahasa/mobile-livekit.webp",
+      "width": 780,
+      "height": 1688,
+      "phone": true,
+      "top": "#fefefe"
+    },
+    "cover": {
+      "src": "/images/projects/labahasa/cover.webp",
+      "width": 2000,
+      "height": 1250
+    }
+  },
+  "surveillance-cctv-ai-platform": {
+    "overview": {
+      "src": "/images/projects/surveillance-cctv-ai-platform/overview.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "workflow-builder": {
+      "src": "/images/projects/surveillance-cctv-ai-platform/workflow-builder.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "map-dashboard": {
+      "src": "/images/projects/surveillance-cctv-ai-platform/map-dashboard.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "usecases": {
+      "src": "/images/projects/surveillance-cctv-ai-platform/usecases.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "usecase-analysis": {
+      "src": "/images/projects/surveillance-cctv-ai-platform/usecase-analysis.webp",
+      "width": 2000,
+      "height": 1806
+    },
+    "activity-heatmap": {
+      "src": "/images/projects/surveillance-cctv-ai-platform/activity-heatmap.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "alerts": {
+      "src": "/images/projects/surveillance-cctv-ai-platform/alerts.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "grid-stream": {
+      "src": "/images/projects/surveillance-cctv-ai-platform/grid-stream.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "workflow-templates": {
+      "src": "/images/projects/surveillance-cctv-ai-platform/workflow-templates.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "system-health": {
+      "src": "/images/projects/surveillance-cctv-ai-platform/system-health.webp",
+      "width": 2000,
+      "height": 1000
+    },
+    "overview-dark": {
+      "src": "/images/projects/surveillance-cctv-ai-platform/overview-dark.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "workflow-builder-dark": {
+      "src": "/images/projects/surveillance-cctv-ai-platform/workflow-builder-dark.webp",
+      "width": 2000,
+      "height": 1250
+    }
+  },
+  "doc-verify-archiver": {
+    "login": {
+      "src": "/images/projects/doc-verify-archiver/login.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "ringkasan": {
+      "src": "/images/projects/doc-verify-archiver/ringkasan.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "insight": {
+      "src": "/images/projects/doc-verify-archiver/insight.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "token-ai": {
+      "src": "/images/projects/doc-verify-archiver/token-ai.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "form-submission": {
+      "src": "/images/projects/doc-verify-archiver/form-submission.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "antrean-submission": {
+      "src": "/images/projects/doc-verify-archiver/antrean-submission.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "laporan": {
+      "src": "/images/projects/doc-verify-archiver/laporan.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "manajemen-pengguna": {
+      "src": "/images/projects/doc-verify-archiver/manajemen-pengguna.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "log-audit": {
+      "src": "/images/projects/doc-verify-archiver/log-audit.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "statistik-saya": {
+      "src": "/images/projects/doc-verify-archiver/statistik-saya.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "mobile-ringkasan": {
+      "src": "/images/projects/doc-verify-archiver/mobile-ringkasan.webp",
+      "width": 780,
+      "height": 1688,
+      "phone": true,
+      "top": "#ffffff"
+    },
+    "mobile-insight": {
+      "src": "/images/projects/doc-verify-archiver/mobile-insight.webp",
+      "width": 780,
+      "height": 1688,
+      "phone": true,
+      "top": "#ffffff"
+    }
+  },
+  "fuelled": {
+    "home": {
+      "src": "/images/projects/fuelled/home.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "categories": {
+      "src": "/images/projects/fuelled/categories.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "asset-manager-page": {
+      "src": "/images/projects/fuelled/asset-manager-page.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "seller-dashboard": {
+      "src": "/images/projects/fuelled/seller-dashboard.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "equipment": {
+      "src": "/images/projects/fuelled/equipment.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "listings": {
+      "src": "/images/projects/fuelled/listings.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "locations": {
+      "src": "/images/projects/fuelled/locations.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "interactive-map": {
+      "src": "/images/projects/fuelled/interactive-map.webp",
+      "width": 1440,
+      "height": 900
+    },
+    "asset-transfer": {
+      "src": "/images/projects/fuelled/asset-transfer.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "asset-reports": {
+      "src": "/images/projects/fuelled/asset-reports.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "backoffice-overview": {
+      "src": "/images/projects/fuelled/backoffice-overview.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "backoffice-equipment": {
+      "src": "/images/projects/fuelled/backoffice-equipment.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "backoffice-listings": {
+      "src": "/images/projects/fuelled/backoffice-listings.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "backoffice-logistics": {
+      "src": "/images/projects/fuelled/backoffice-logistics.webp",
+      "width": 2000,
+      "height": 1250
+    },
+    "mobile-search": {
+      "src": "/images/projects/fuelled/mobile-search.webp",
+      "width": 780,
+      "height": 1688,
+      "phone": true,
+      "top": "#fff7ed"
+    },
+    "mobile-dashboard": {
+      "src": "/images/projects/fuelled/mobile-dashboard.webp",
+      "width": 780,
+      "height": 1688,
+      "phone": true,
+      "top": "#ffffff"
+    },
+    "cover": {
+      "src": "/images/projects/fuelled/cover.webp",
+      "width": 2000,
+      "height": 1250
+    }
+  }
+}
