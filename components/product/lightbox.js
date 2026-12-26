@@ -142,6 +142,16 @@ const Lightbox = ({ title, slides, startIndex = 0, onClose, cta }) => {
           if (e.target === e.currentTarget) onClose()
         }}
       >
+        {/* shows until the picture on top of it has loaded */}
+        <Box
+          position="absolute"
+          inset={0}
+          display="grid"
+          placeItems="center"
+          pointerEvents="none"
+        >
+          <Box className="scene-loader" />
+        </Box>
         <AnimatePresence initial={false} custom={dir} mode="popLayout">
           <motion.div
             key={slide.src}
